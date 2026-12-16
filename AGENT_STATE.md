@@ -1,0 +1,37 @@
+# AGENT_STATE — MTN layer v1
+
+Goal: Fabric 1.21.1 compatibility layer for Forge 1.7.10 mods.
+NeoForge is a non-goal for v1.
+
+Versioning:
+- mc_version = 1.7.10
+- forge_version = 10.13.4.1614 (canonical; older 1.7.10 builds are subsets)
+- layer version = 1.7.10-0.1.0
+- contract file = schema/api-contract-1.7.10.json (must contain mc_version)
+- coverage report = coverage-1.7.10.json
+
+Approach: contract-first reimplementation.
+- Oracle lives OUTSIDE this project:
+  ~/mtn-archive/2026-12-16/MTN-layer-1.7.10/
+  (mc_src = vanilla 1.7.10 MCP; forge_src = decompiled Forge 1.7.10, once prepared)
+- Contract is frozen and versioned.
+- Layer is written from scratch against the contract.
+- T0 tests are generated from the contract; T1/T2 are hand-written.
+- Coverage is deterministic: coverage-1.7.10.json with mc_version, forge_version,
+  contract_hash, layer_version, test_source_hash, corpus_hash.
+
+Packages:
+- net.minecraft.* -> mtn.minecraft_layer.net.minecraft.*
+- cpw.mods.fml.* / net.minecraftforge.* -> mtn.forge_layer.cpw.mods.fml.* /
+  mtn.forge_layer.net.minecraftforge.*
+- Import rewriting belongs to MTN-transformer-1.7.10, not to TransformStage
+  and not to the layer.
+
+v0 subset: MathHelper, NBTBase, NBTTagCompound, NBTTagList, Block, Item,
+ItemStack, World, TileEntity, Vec3.
+
+Rules for the agent:
+- Do not audit the whole repo. Do not refactor. Do not commit.
+- One task = one file or one function. Read only what the task names.
+- If blocked, output BLOCKED: <reason> and stop.
+- Output format is set per task (diff / JSON / list).

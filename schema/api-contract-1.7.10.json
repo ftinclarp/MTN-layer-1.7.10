@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "mc_version": "1.7.10",
+  "forge_version": "10.13.4.1614",
+  "contract_revision": 1,
+  "contract_hash": "sha256:pending",
+  "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614",
+  "symbols": []
+}
