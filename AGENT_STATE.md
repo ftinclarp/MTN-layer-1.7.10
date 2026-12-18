@@ -56,3 +56,17 @@ Oracle toString of fresh tags: "0b", "\"\"", "[0 bytes]", "{}", not type name.
 vanilla: ~/mtn-archive/2026-12-16/MTN-layer-1.7.10/mc_src/minecraft/net/minecraft/
 forge:   ~/mtn-archive/2026-12-16/forge_mcp_src/
 javap:   ~/mtn-archive/2026-12-16/oracle-javap-v1.txt
+
+## Coverage (reviewer corrections applied 2026-12-18)
+
+- Coverage is 21/22 symbols T0+T1: NBTBase$NBTPrimitive is T0-only (abstract
+  nested class, no independent behavior to test).
+- World T1 is now B-tests, not S-only: since World is abstract it is not
+  instantiated; behavior is exercised through the pure static
+  World.doesBlockHaveSolidTopSurface(IBlockAccess,x,y,z) fed by a
+  java.lang.reflect.Proxy IBlockAccess backed by a reflected Block(Material):
+    * new Block(Material.rock) -> true   (Material.isOpaque()==true &&
+      Block.renderAsNormalBlock()==true, oracle World.java:2724-2729)
+    * new Block(Material.air)  -> false  (MaterialTransparent.blocksMovement()
+      ==false -> isOpaque()==false)
+  Both assertions are oracle-derived (no guessed values).
