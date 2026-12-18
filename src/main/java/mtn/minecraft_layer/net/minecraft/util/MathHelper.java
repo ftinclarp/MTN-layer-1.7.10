@@ -34,140 +34,156 @@ public class MathHelper {
         return (float)Math.sqrt(value);
     }
 
-    public static final int floor_float(float value) {
+    public static int floor_float(float value) {
         int i = (int)value;
         return value < (float)i ? i - 1 : i;
     }
 
-    public static final int truncateDoubleToInt(double value) {
+    public static int truncateDoubleToInt(double value) {
         return (int)(value + 1024.0D) - 1024;
     }
 
-    public static final int floor_double(double value) {
+    public static int floor_double(double value) {
         int i = (int)value;
         return value < (double)i ? i - 1 : i;
     }
 
-    public static final long floor_double_long(double value) {
+    public static long floor_double_long(double value) {
         long i = (long)value;
         return value < (double)i ? i - 1L : i;
     }
 
-    public static final int func_154353_e(double value) {
-        int i = (int)value;
-        return value < (double)i ? i - 1 : i;
+    public static int func_154353_e(double value) {
+        return (int)(value >= 0.0D ? value : -value + 1.0D);
     }
 
-    public static final float abs(float value) {
+    public static float abs(float value) {
         return value >= 0.0F ? value : -value;
     }
 
-    public static final int abs_int(int value) {
+    public static int abs_int(int value) {
         return value >= 0 ? value : -value;
     }
 
-    public static final int ceiling_float_int(float value) {
+    public static int ceiling_float_int(float value) {
         int i = (int)value;
         return value > (float)i ? i + 1 : i;
     }
 
-    public static final int ceiling_double_int(double value) {
+    public static int ceiling_double_int(double value) {
         int i = (int)value;
         return value > (double)i ? i + 1 : i;
     }
 
-    public static final int clamp_int(int value, int min, int max) {
+    public static int clamp_int(int value, int min, int max) {
         return value < min ? min : (value > max ? max : value);
     }
 
-    public static final float clamp_float(float value, float min, float max) {
+    public static float clamp_float(float value, float min, float max) {
         return value < min ? min : (value > max ? max : value);
     }
 
-    public static final double clamp_double(double value, double min, double max) {
+    public static double clamp_double(double value, double min, double max) {
         return value < min ? min : (value > max ? max : value);
     }
 
-    public static final double denormalizeClamp(double value, double min, double max) {
-        return value < min ? min : (value > max ? max : value);
+    public static double denormalizeClamp(double value, double min, double scale) {
+        return scale < 0.0D ? value : (scale > 1.0D ? min : value + (min - value) * scale);
     }
 
-    public static final double abs_max(double a, double b) {
+    public static double abs_max(double a, double b) {
         if (a < 0.0D) a = -a;
         if (b < 0.0D) b = -b;
         return a > b ? a : b;
     }
 
-    public static final int bucketInt(int value, int bucketSize) {
-        if (value < 0) return -((-value - 1) / bucketSize + 1) * bucketSize;
-        return value / bucketSize * bucketSize;
+    public static int bucketInt(int value, int bucketSize) {
+        return value < 0 ? -((-value - 1) / bucketSize) - 1 : value / bucketSize;
     }
 
-    public static final boolean stringNullOrLengthZero(String s) {
+    public static boolean stringNullOrLengthZero(String s) {
         return s == null || s.length() == 0;
     }
 
-    public static final int getRandomIntegerInRange(Random rand, int min, int max) {
+    public static int getRandomIntegerInRange(Random rand, int min, int max) {
         return min >= max ? min : rand.nextInt(max - min + 1) + min;
     }
 
-    public static final float randomFloatClamp(Random rand, float min, float max) {
+    public static float randomFloatClamp(Random rand, float min, float max) {
         return min >= max ? min : rand.nextFloat() * (max - min) + min;
     }
 
-    public static final double getRandomDoubleInRange(Random rand, double min, double max) {
+    public static double getRandomDoubleInRange(Random rand, double min, double max) {
         return min >= max ? min : rand.nextDouble() * (max - min) + min;
     }
 
-    public static final double average(long[] values) {
+    public static double average(long[] values) {
         long sum = 0L;
         for (long v : values) sum += v;
         return (double)sum / (double)values.length;
     }
 
-    public static final float wrapAngleTo180_float(float value) {
+    public static float wrapAngleTo180_float(float value) {
         value %= 360.0F;
         if (value >= 180.0F) value -= 360.0F;
         if (value < -180.0F) value += 360.0F;
         return value;
     }
 
-    public static final double wrapAngleTo180_double(double value) {
+    public static double wrapAngleTo180_double(double value) {
         value %= 360.0D;
         if (value >= 180.0D) value -= 360.0D;
         if (value < -180.0D) value += 360.0D;
         return value;
     }
 
-    public static final int parseIntWithDefault(String s, int defaultValue) {
+    public static int parseIntWithDefault(String s, int defaultValue) {
+        int var2 = defaultValue;
         try {
-            return Integer.parseInt(s);
-        } catch (NumberFormatException e) {
-            return defaultValue;
+            var2 = Integer.parseInt(s);
+        } catch (Throwable e) {
+            ;
         }
+        return var2;
     }
 
-    public static final int parseIntWithDefaultAndMax(String s, int defaultValue, int max) {
-        int i = parseIntWithDefault(s, defaultValue);
-        if (i > max) i = max;
-        return i;
-    }
-
-    public static final double parseDoubleWithDefault(String s, double defaultValue) {
+    public static int parseIntWithDefaultAndMax(String s, int defaultValue, int max) {
+        int var3 = defaultValue;
         try {
-            return Double.parseDouble(s);
-        } catch (NumberFormatException e) {
-            return defaultValue;
+            var3 = Integer.parseInt(s);
+        } catch (Throwable e) {
+            ;
         }
+        if (var3 < max) {
+            var3 = max;
+        }
+        return var3;
     }
 
-    public static final double parseDoubleWithDefaultAndMax(String s, double defaultValue, double max) {
-        double d = parseDoubleWithDefault(s, defaultValue);
-        if (d > max) d = max;
-        return d;
+    public static double parseDoubleWithDefault(String s, double defaultValue) {
+        double var3 = defaultValue;
+        try {
+            var3 = Double.parseDouble(s);
+        } catch (Throwable e) {
+            ;
+        }
+        return var3;
     }
 
-    public static final int roundUpToPowerOfTwo(int value) {
+    public static double parseDoubleWithDefaultAndMax(String s, double defaultValue, double max) {
+        double var5 = defaultValue;
+        try {
+            var5 = Double.parseDouble(s);
+        } catch (Throwable e) {
+            ;
+        }
+        if (var5 < max) {
+            var5 = max;
+        }
+        return var5;
+    }
+
+    public static int roundUpToPowerOfTwo(int value) {
         int i = value - 1;
         i |= i >> 1;
         i |= i >> 2;
@@ -177,12 +193,28 @@ public class MathHelper {
         return i + 1;
     }
 
-    public static final int calculateLogBaseTwo(int value) {
-        return multiplyDeBruijnBitPosition[(int)((long)value * 12582912L >> 32) & 31];
+    private static boolean isPowerOfTwo(int value) {
+        return value != 0 && (value & value - 1) == 0;
     }
 
-    public static final int func_154354_b(int value, int multiple) {
-        int r = value % multiple;
-        return r == 0 ? value : value - r + multiple;
+    private static int calculateLogBaseTwoDeBruijn(int value) {
+        value = isPowerOfTwo(value) ? value : roundUpToPowerOfTwo(value);
+        return multiplyDeBruijnBitPosition[(int)((long)value * 125613361L >> 27) & 31];
+    }
+
+    public static int calculateLogBaseTwo(int value) {
+        return calculateLogBaseTwoDeBruijn(value) - (isPowerOfTwo(value) ? 0 : 1);
+    }
+
+    public static int func_154354_b(int value, int multiple) {
+        if (multiple == 0) {
+            return 0;
+        } else {
+            if (value < 0) {
+                multiple *= -1;
+            }
+            int r = value % multiple;
+            return r == 0 ? value : value + multiple - r;
+        }
     }
 }
