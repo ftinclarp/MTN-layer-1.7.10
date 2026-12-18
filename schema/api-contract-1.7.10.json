@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 20,
-  "contract_hash": "sha256:263857af54688419beae92b69b011425f584d9d9e65b7771be731d556a81c753",
+  "contract_revision": 21,
+  "contract_hash": "sha256:c243fd979d8b3ebb7de5ca3d8f4eb345b6dd75ad92b2ce5cd3608a7c40a37343",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {

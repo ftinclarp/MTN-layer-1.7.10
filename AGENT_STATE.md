@@ -80,3 +80,12 @@ javap:   ~/mtn-archive/2026-12-16/oracle-javap-v1.txt
   sync). GameData delegation: findBlock/findItem/findItemStack/unknown-item
   makeItemStack return null per oracle; they require GameData at impl time
   (GameRegistry cannot compile without it).
+
+- Contract hash provenance (2026-12-18): contract_hash is now defined and
+  reproduced by tools/contract_hash.py. Spec: sha256 of the schema JSON with
+  the contract_hash member removed, serialized jq -S -c equivalent (sorted
+  keys, no whitespace, UTF-8, trailing newline). Reproduce:
+      python3 tools/contract_hash.py schema/api-contract-1.7.10.json
+  Verified byte-identical to `jq -S -c 'del(.contract_hash)' <file> | sha256sum`.
+  contract_revision was bumped 20 -> 21 for this provenance fix; the symbols
+  array is unchanged (22 symbols, byte-identical prior entries).
