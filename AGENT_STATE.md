@@ -89,3 +89,8 @@ javap:   ~/mtn-archive/2026-12-16/oracle-javap-v1.txt
   Verified byte-identical to `jq -S -c 'del(.contract_hash)' <file> | sha256sum`.
   contract_revision was bumped 20 -> 21 for this provenance fix; the symbols
   array is unchanged (22 symbols, byte-identical prior entries).
+
+- MathHelperBehaviorTest made reflection-only (2026-12-18): removed the
+  pre-existing direct `import mtn...MathHelper`; all 34 calls now go through
+  Class.forName/getMethod/invoke. Converted denormalizeClamp assertions to the
+  oracle (DDD)D signature. Still green 34/34 (MathHelper is implemented).
