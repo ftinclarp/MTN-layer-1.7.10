@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 13,
-  "contract_hash": "sha256:afa831269045f21c212d0b3afaa84e7ce93d4c15dbbc2a91abcb4feee48763e4",
+  "contract_revision": 14,
+  "contract_hash": "sha256:947af4e858c6f4b48be02a183bcb6703e9c9f4073295d37863012c121af0ed34",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -2467,6 +2467,676 @@
           "kind": "method",
           "name": "hashCode",
           "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraft/item/ItemStack;",
+      "kind": "class",
+      "fqn": "net.minecraft.item.ItemStack",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.item.ItemStack",
+      "modifiers": [
+        "public",
+        "final"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#field_111284_a:Ljava/text/DecimalFormat;",
+          "kind": "field",
+          "name": "field_111284_a",
+          "descriptor": "Ljava/text/DecimalFormat;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#stackSize:I",
+          "kind": "field",
+          "name": "stackSize",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#animationsToGo:I",
+          "kind": "field",
+          "name": "animationsToGo",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#stackTagCompound:Lnet/minecraft/nbt/NBTTagCompound;",
+          "kind": "field",
+          "name": "stackTagCompound",
+          "descriptor": "Lnet/minecraft/nbt/NBTTagCompound;",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#<init>(Lnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#<init>(Lnet/minecraft/block/Block;I)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/block/Block;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#<init>(Lnet/minecraft/block/Block;II)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/block/Block;II)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#<init>(Lnet/minecraft/item/Item;)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/item/Item;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#<init>(Lnet/minecraft/item/Item;I)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/item/Item;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#<init>(Lnet/minecraft/item/Item;II)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/item/Item;II)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#loadItemStackFromNBT(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "loadItemStackFromNBT",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#splitStack(I)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "splitStack",
+          "descriptor": "(I)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getItem()Lnet/minecraft/item/Item;",
+          "kind": "method",
+          "name": "getItem",
+          "descriptor": "()Lnet/minecraft/item/Item;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getIconIndex()Lnet/minecraft/util/IIcon;",
+          "kind": "method",
+          "name": "getIconIndex",
+          "descriptor": "()Lnet/minecraft/util/IIcon;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getItemSpriteNumber()I",
+          "kind": "method",
+          "name": "getItemSpriteNumber",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#tryPlaceItemIntoWorld(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;IIIIFFF)Z",
+          "kind": "method",
+          "name": "tryPlaceItemIntoWorld",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;IIIIFFF)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#func_150997_a(Lnet/minecraft/block/Block;)F",
+          "kind": "method",
+          "name": "func_150997_a",
+          "descriptor": "(Lnet/minecraft/block/Block;)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#useItemRightClick(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "useItemRightClick",
+          "descriptor": "(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#onFoodEaten(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "onFoodEaten",
+          "descriptor": "(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#writeToNBT(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;",
+          "kind": "method",
+          "name": "writeToNBT",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#readFromNBT(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "kind": "method",
+          "name": "readFromNBT",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getMaxStackSize()I",
+          "kind": "method",
+          "name": "getMaxStackSize",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isStackable()Z",
+          "kind": "method",
+          "name": "isStackable",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isItemStackDamageable()Z",
+          "kind": "method",
+          "name": "isItemStackDamageable",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getHasSubtypes()Z",
+          "kind": "method",
+          "name": "getHasSubtypes",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isItemDamaged()Z",
+          "kind": "method",
+          "name": "isItemDamaged",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getItemDamageForDisplay()I",
+          "kind": "method",
+          "name": "getItemDamageForDisplay",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getItemDamage()I",
+          "kind": "method",
+          "name": "getItemDamage",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#setItemDamage(I)V",
+          "kind": "method",
+          "name": "setItemDamage",
+          "descriptor": "(I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getMaxDamage()I",
+          "kind": "method",
+          "name": "getMaxDamage",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#attemptDamageItem(ILjava/util/Random;)Z",
+          "kind": "method",
+          "name": "attemptDamageItem",
+          "descriptor": "(ILjava/util/Random;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#damageItem(ILnet/minecraft/entity/EntityLivingBase;)V",
+          "kind": "method",
+          "name": "damageItem",
+          "descriptor": "(ILnet/minecraft/entity/EntityLivingBase;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#hitEntity(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/entity/player/EntityPlayer;)V",
+          "kind": "method",
+          "name": "hitEntity",
+          "descriptor": "(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/entity/player/EntityPlayer;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#func_150999_a(Lnet/minecraft/world/World;Lnet/minecraft/block/Block;IIILnet/minecraft/entity/player/EntityPlayer;)V",
+          "kind": "method",
+          "name": "func_150999_a",
+          "descriptor": "(Lnet/minecraft/world/World;Lnet/minecraft/block/Block;IIILnet/minecraft/entity/player/EntityPlayer;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#func_150998_b(Lnet/minecraft/block/Block;)Z",
+          "kind": "method",
+          "name": "func_150998_b",
+          "descriptor": "(Lnet/minecraft/block/Block;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#interactWithEntity(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/entity/EntityLivingBase;)Z",
+          "kind": "method",
+          "name": "interactWithEntity",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/entity/EntityLivingBase;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#copy()Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "copy",
+          "descriptor": "()Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#areItemStackTagsEqual(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z",
+          "kind": "method",
+          "name": "areItemStackTagsEqual",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#areItemStacksEqual(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z",
+          "kind": "method",
+          "name": "areItemStacksEqual",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isItemEqual(Lnet/minecraft/item/ItemStack;)Z",
+          "kind": "method",
+          "name": "isItemEqual",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getUnlocalizedName()Ljava/lang/String;",
+          "kind": "method",
+          "name": "getUnlocalizedName",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#copyItemStack(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "copyItemStack",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#toString()Ljava/lang/String;",
+          "kind": "method",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#updateAnimation(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;IZ)V",
+          "kind": "method",
+          "name": "updateAnimation",
+          "descriptor": "(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;IZ)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#onCrafting(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;I)V",
+          "kind": "method",
+          "name": "onCrafting",
+          "descriptor": "(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getMaxItemUseDuration()I",
+          "kind": "method",
+          "name": "getMaxItemUseDuration",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getItemUseAction()Lnet/minecraft/item/EnumAction;",
+          "kind": "method",
+          "name": "getItemUseAction",
+          "descriptor": "()Lnet/minecraft/item/EnumAction;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#onPlayerStoppedUsing(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;I)V",
+          "kind": "method",
+          "name": "onPlayerStoppedUsing",
+          "descriptor": "(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#hasTagCompound()Z",
+          "kind": "method",
+          "name": "hasTagCompound",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getTagCompound()Lnet/minecraft/nbt/NBTTagCompound;",
+          "kind": "method",
+          "name": "getTagCompound",
+          "descriptor": "()Lnet/minecraft/nbt/NBTTagCompound;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getEnchantmentTagList()Lnet/minecraft/nbt/NBTTagList;",
+          "kind": "method",
+          "name": "getEnchantmentTagList",
+          "descriptor": "()Lnet/minecraft/nbt/NBTTagList;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#setTagCompound(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "kind": "method",
+          "name": "setTagCompound",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getDisplayName()Ljava/lang/String;",
+          "kind": "method",
+          "name": "getDisplayName",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#setStackDisplayName(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "setStackDisplayName",
+          "descriptor": "(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#func_135074_t()V",
+          "kind": "method",
+          "name": "func_135074_t",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#hasDisplayName()Z",
+          "kind": "method",
+          "name": "hasDisplayName",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getTooltip(Lnet/minecraft/entity/player/EntityPlayer;Z)Ljava/util/List;",
+          "kind": "method",
+          "name": "getTooltip",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;Z)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#hasEffect()Z",
+          "kind": "method",
+          "name": "hasEffect",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getRarity()Lnet/minecraft/item/EnumRarity;",
+          "kind": "method",
+          "name": "getRarity",
+          "descriptor": "()Lnet/minecraft/item/EnumRarity;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isItemEnchantable()Z",
+          "kind": "method",
+          "name": "isItemEnchantable",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#addEnchantment(Lnet/minecraft/enchantment/Enchantment;I)V",
+          "kind": "method",
+          "name": "addEnchantment",
+          "descriptor": "(Lnet/minecraft/enchantment/Enchantment;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isItemEnchanted()Z",
+          "kind": "method",
+          "name": "isItemEnchanted",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#setTagInfo(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V",
+          "kind": "method",
+          "name": "setTagInfo",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#canEditBlocks()Z",
+          "kind": "method",
+          "name": "canEditBlocks",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#isOnItemFrame()Z",
+          "kind": "method",
+          "name": "isOnItemFrame",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#setItemFrame(Lnet/minecraft/entity/item/EntityItemFrame;)V",
+          "kind": "method",
+          "name": "setItemFrame",
+          "descriptor": "(Lnet/minecraft/entity/item/EntityItemFrame;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getItemFrame()Lnet/minecraft/entity/item/EntityItemFrame;",
+          "kind": "method",
+          "name": "getItemFrame",
+          "descriptor": "()Lnet/minecraft/entity/item/EntityItemFrame;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getRepairCost()I",
+          "kind": "method",
+          "name": "getRepairCost",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#setRepairCost(I)V",
+          "kind": "method",
+          "name": "setRepairCost",
+          "descriptor": "(I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#getAttributeModifiers()Lcom/google/common/collect/Multimap;",
+          "kind": "method",
+          "name": "getAttributeModifiers",
+          "descriptor": "()Lcom/google/common/collect/Multimap;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#func_150996_a(Lnet/minecraft/item/Item;)V",
+          "kind": "method",
+          "name": "func_150996_a",
+          "descriptor": "(Lnet/minecraft/item/Item;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/item/ItemStack;#func_151000_E()Lnet/minecraft/util/IChatComponent;",
+          "kind": "method",
+          "name": "func_151000_E",
+          "descriptor": "()Lnet/minecraft/util/IChatComponent;",
           "modifiers": [
             "public"
           ]
