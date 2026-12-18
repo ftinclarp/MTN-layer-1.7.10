@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 1,
-  "contract_hash": "sha256:pending",
+  "contract_revision": 2,
+  "contract_hash": "sha256:4323a3ce4ae34f078bb963c1820d973bd78abc97a505aad45eb0b12bfa8b7900",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -587,6 +587,208 @@
           "descriptor": "(Lnet/minecraftforge/common/util/ForgeDirection;)Lnet/minecraftforge/common/util/ForgeDirection;",
           "modifiers": [
             "public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraft/nbt/NBTBase;",
+      "kind": "class",
+      "fqn": "net.minecraft.nbt.NBTBase",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.nbt.NBTBase",
+      "modifiers": [
+        "public",
+        "abstract"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#NBTTypes:[Ljava/lang/String;",
+          "kind": "field",
+          "name": "NBTTypes",
+          "descriptor": "[Ljava/lang/String;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#write(Ljava/io/DataOutput;)V",
+          "kind": "method",
+          "name": "write",
+          "descriptor": "(Ljava/io/DataOutput;)V",
+          "modifiers": []
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#func_152446_a(Ljava/io/DataInput;ILnet/minecraft/nbt/NBTSizeTracker;)V",
+          "kind": "method",
+          "name": "func_152446_a",
+          "descriptor": "(Ljava/io/DataInput;ILnet/minecraft/nbt/NBTSizeTracker;)V",
+          "modifiers": []
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#toString()Ljava/lang/String;",
+          "kind": "method",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#getId()B",
+          "kind": "method",
+          "name": "getId",
+          "descriptor": "()B",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#func_150284_a(B)Lnet/minecraft/nbt/NBTBase;",
+          "kind": "method",
+          "name": "func_150284_a",
+          "descriptor": "(B)Lnet/minecraft/nbt/NBTBase;",
+          "modifiers": [
+            "protected",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#copy()Lnet/minecraft/nbt/NBTBase;",
+          "kind": "method",
+          "name": "copy",
+          "descriptor": "()Lnet/minecraft/nbt/NBTBase;",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#equals(Ljava/lang/Object;)Z",
+          "kind": "method",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#hashCode()I",
+          "kind": "method",
+          "name": "hashCode",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase;#func_150285_a_()Ljava/lang/String;",
+          "kind": "method",
+          "name": "func_150285_a_",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "protected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;",
+      "kind": "class",
+      "fqn": "net.minecraft.nbt.NBTBase$NBTPrimitive",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.nbt.NBTBase$NBTPrimitive",
+      "modifiers": [
+        "public",
+        "abstract",
+        "static"
+      ],
+      "super": "Lnet/minecraft/nbt/NBTBase;",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#func_150291_c()J",
+          "kind": "method",
+          "name": "func_150291_c",
+          "descriptor": "()J",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#func_150287_d()I",
+          "kind": "method",
+          "name": "func_150287_d",
+          "descriptor": "()I",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#func_150289_e()S",
+          "kind": "method",
+          "name": "func_150289_e",
+          "descriptor": "()S",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#func_150290_f()B",
+          "kind": "method",
+          "name": "func_150290_f",
+          "descriptor": "()B",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#func_150286_g()D",
+          "kind": "method",
+          "name": "func_150286_g",
+          "descriptor": "()D",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTBase$NBTPrimitive;#func_150288_h()F",
+          "kind": "method",
+          "name": "func_150288_h",
+          "descriptor": "()F",
+          "modifiers": [
+            "public",
+            "abstract"
           ]
         }
       ]
