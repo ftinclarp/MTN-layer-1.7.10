@@ -4,6 +4,592 @@
   "forge_version": "10.13.4.1614",
   "contract_revision": 1,
   "contract_hash": "sha256:pending",
-  "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614",
-  "symbols": []
+  "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
+  "relocation": [
+    {
+      "from": "net/minecraft/",
+      "to": "mtn/minecraft_layer/net/minecraft/"
+    },
+    {
+      "from": "net/minecraftforge/",
+      "to": "mtn/forge_layer/net/minecraftforge/"
+    },
+    {
+      "from": "cpw/mods/fml/",
+      "to": "mtn/forge_layer/cpw/mods/fml/"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "Lnet/minecraft/util/MathHelper;",
+      "kind": "class",
+      "fqn": "net.minecraft.util.MathHelper",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.util.MathHelper",
+      "modifiers": [
+        "public"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#sin(F)F",
+          "kind": "method",
+          "name": "sin",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#cos(F)F",
+          "kind": "method",
+          "name": "cos",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#sqrt_float(F)F",
+          "kind": "method",
+          "name": "sqrt_float",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#sqrt_double(D)F",
+          "kind": "method",
+          "name": "sqrt_double",
+          "descriptor": "(D)F",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#floor_float(F)I",
+          "kind": "method",
+          "name": "floor_float",
+          "descriptor": "(F)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#truncateDoubleToInt(D)I",
+          "kind": "method",
+          "name": "truncateDoubleToInt",
+          "descriptor": "(D)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#floor_double(D)I",
+          "kind": "method",
+          "name": "floor_double",
+          "descriptor": "(D)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#floor_double_long(D)J",
+          "kind": "method",
+          "name": "floor_double_long",
+          "descriptor": "(D)J",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#func_154353_e(D)I",
+          "kind": "method",
+          "name": "func_154353_e",
+          "descriptor": "(D)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#abs(F)F",
+          "kind": "method",
+          "name": "abs",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#abs_int(I)I",
+          "kind": "method",
+          "name": "abs_int",
+          "descriptor": "(I)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#ceiling_float_int(F)I",
+          "kind": "method",
+          "name": "ceiling_float_int",
+          "descriptor": "(F)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#ceiling_double_int(D)I",
+          "kind": "method",
+          "name": "ceiling_double_int",
+          "descriptor": "(D)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#clamp_int(III)I",
+          "kind": "method",
+          "name": "clamp_int",
+          "descriptor": "(III)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#clamp_float(FFF)F",
+          "kind": "method",
+          "name": "clamp_float",
+          "descriptor": "(FFF)F",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#clamp_double(DDD)D",
+          "kind": "method",
+          "name": "clamp_double",
+          "descriptor": "(DDD)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#denormalizeClamp(DDD)D",
+          "kind": "method",
+          "name": "denormalizeClamp",
+          "descriptor": "(DDD)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#abs_max(DD)D",
+          "kind": "method",
+          "name": "abs_max",
+          "descriptor": "(DD)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#bucketInt(II)I",
+          "kind": "method",
+          "name": "bucketInt",
+          "descriptor": "(II)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#stringNullOrLengthZero(Ljava/lang/String;)Z",
+          "kind": "method",
+          "name": "stringNullOrLengthZero",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#getRandomIntegerInRange(Ljava/util/Random;II)I",
+          "kind": "method",
+          "name": "getRandomIntegerInRange",
+          "descriptor": "(Ljava/util/Random;II)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#randomFloatClamp(Ljava/util/Random;FF)F",
+          "kind": "method",
+          "name": "randomFloatClamp",
+          "descriptor": "(Ljava/util/Random;FF)F",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#getRandomDoubleInRange(Ljava/util/Random;DD)D",
+          "kind": "method",
+          "name": "getRandomDoubleInRange",
+          "descriptor": "(Ljava/util/Random;DD)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#average([J)D",
+          "kind": "method",
+          "name": "average",
+          "descriptor": "([J)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#wrapAngleTo180_float(F)F",
+          "kind": "method",
+          "name": "wrapAngleTo180_float",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#wrapAngleTo180_double(D)D",
+          "kind": "method",
+          "name": "wrapAngleTo180_double",
+          "descriptor": "(D)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#parseIntWithDefault(Ljava/lang/String;I)I",
+          "kind": "method",
+          "name": "parseIntWithDefault",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#parseIntWithDefaultAndMax(Ljava/lang/String;II)I",
+          "kind": "method",
+          "name": "parseIntWithDefaultAndMax",
+          "descriptor": "(Ljava/lang/String;II)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#parseDoubleWithDefault(Ljava/lang/String;D)D",
+          "kind": "method",
+          "name": "parseDoubleWithDefault",
+          "descriptor": "(Ljava/lang/String;D)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#parseDoubleWithDefaultAndMax(Ljava/lang/String;DD)D",
+          "kind": "method",
+          "name": "parseDoubleWithDefaultAndMax",
+          "descriptor": "(Ljava/lang/String;DD)D",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#roundUpToPowerOfTwo(I)I",
+          "kind": "method",
+          "name": "roundUpToPowerOfTwo",
+          "descriptor": "(I)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#calculateLogBaseTwo(I)I",
+          "kind": "method",
+          "name": "calculateLogBaseTwo",
+          "descriptor": "(I)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/util/MathHelper;#func_154354_b(II)I",
+          "kind": "method",
+          "name": "func_154354_b",
+          "descriptor": "(II)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraftforge/common/util/ForgeDirection;",
+      "kind": "class",
+      "fqn": "net.minecraftforge.common.util.ForgeDirection",
+      "layer_fqn": "mtn.forge_layer.net.minecraftforge.common.util.ForgeDirection",
+      "modifiers": [
+        "public",
+        "final"
+      ],
+      "super": "Ljava/lang/Enum;",
+      "interfaces": [],
+      "fields": [
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#DOWN:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "DOWN",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#UP:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "UP",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#NORTH:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "NORTH",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#SOUTH:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "SOUTH",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#WEST:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "WEST",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#EAST:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "EAST",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#UNKNOWN:Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "UNKNOWN",
+          "descriptor": "Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#offsetX:I",
+          "kind": "field",
+          "name": "offsetX",
+          "descriptor": "I",
+          "modifiers": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#offsetY:I",
+          "kind": "field",
+          "name": "offsetY",
+          "descriptor": "I",
+          "modifiers": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#offsetZ:I",
+          "kind": "field",
+          "name": "offsetZ",
+          "descriptor": "I",
+          "modifiers": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#flag:I",
+          "kind": "field",
+          "name": "flag",
+          "descriptor": "I",
+          "modifiers": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#VALID_DIRECTIONS:[Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "field",
+          "name": "VALID_DIRECTIONS",
+          "descriptor": "[Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#OPPOSITES:[I",
+          "kind": "field",
+          "name": "OPPOSITES",
+          "descriptor": "[I",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#ROTATION_MATRIX:[[I",
+          "kind": "field",
+          "name": "ROTATION_MATRIX",
+          "descriptor": "[[I",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#values()[Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "method",
+          "name": "values",
+          "descriptor": "()[Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#valueOf(Ljava/lang/String;)Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "method",
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#getOrientation(I)Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "method",
+          "name": "getOrientation",
+          "descriptor": "(I)Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#getOpposite()Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "method",
+          "name": "getOpposite",
+          "descriptor": "()Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/common/util/ForgeDirection;#getRotation(Lnet/minecraftforge/common/util/ForgeDirection;)Lnet/minecraftforge/common/util/ForgeDirection;",
+          "kind": "method",
+          "name": "getRotation",
+          "descriptor": "(Lnet/minecraftforge/common/util/ForgeDirection;)Lnet/minecraftforge/common/util/ForgeDirection;",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ]
+    }
+  ]
 }
