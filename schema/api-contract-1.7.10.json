@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 17,
-  "contract_hash": "sha256:6f3b6bca9f6c1e50a1c94b4f7d82460ff1bc1b25b931fed0a3f129b2b716a3e5",
+  "contract_revision": 18,
+  "contract_hash": "sha256:ceeabcd3aca8f7d798d1794a19f07bdb0aff4b454a03dadff651dd2d92819b93",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -5522,6 +5522,2029 @@
           "kind": "method",
           "name": "func_145828_a",
           "descriptor": "(Lnet/minecraft/crash/CrashReportCategory;)V",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraft/world/World;",
+      "kind": "class",
+      "fqn": "net.minecraft.world.World",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.world.World",
+      "modifiers": [
+        "public",
+        "abstract"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "id": "Lnet/minecraft/world/World;#scheduledUpdatesAreImmediate:Z",
+          "kind": "field",
+          "name": "scheduledUpdatesAreImmediate",
+          "descriptor": "Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#loadedEntityList:Ljava/util/List;",
+          "kind": "field",
+          "name": "loadedEntityList",
+          "descriptor": "Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#unloadedEntityList:Ljava/util/List;",
+          "kind": "field",
+          "name": "unloadedEntityList",
+          "descriptor": "Ljava/util/List;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#field_147482_g:Ljava/util/List;",
+          "kind": "field",
+          "name": "field_147482_g",
+          "descriptor": "Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playerEntities:Ljava/util/List;",
+          "kind": "field",
+          "name": "playerEntities",
+          "descriptor": "Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#weatherEffects:Ljava/util/List;",
+          "kind": "field",
+          "name": "weatherEffects",
+          "descriptor": "Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#skylightSubtracted:I",
+          "kind": "field",
+          "name": "skylightSubtracted",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateLCG:I",
+          "kind": "field",
+          "name": "updateLCG",
+          "descriptor": "I",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#DIST_HASH_MAGIC:I",
+          "kind": "field",
+          "name": "DIST_HASH_MAGIC",
+          "descriptor": "I",
+          "modifiers": [
+            "protected",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#prevRainingStrength:F",
+          "kind": "field",
+          "name": "prevRainingStrength",
+          "descriptor": "F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#rainingStrength:F",
+          "kind": "field",
+          "name": "rainingStrength",
+          "descriptor": "F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#prevThunderingStrength:F",
+          "kind": "field",
+          "name": "prevThunderingStrength",
+          "descriptor": "F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#thunderingStrength:F",
+          "kind": "field",
+          "name": "thunderingStrength",
+          "descriptor": "F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#lastLightningBolt:I",
+          "kind": "field",
+          "name": "lastLightningBolt",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#difficultySetting:Lnet/minecraft/world/EnumDifficulty;",
+          "kind": "field",
+          "name": "difficultySetting",
+          "descriptor": "Lnet/minecraft/world/EnumDifficulty;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#rand:Ljava/util/Random;",
+          "kind": "field",
+          "name": "rand",
+          "descriptor": "Ljava/util/Random;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#provider:Lnet/minecraft/world/WorldProvider;",
+          "kind": "field",
+          "name": "provider",
+          "descriptor": "Lnet/minecraft/world/WorldProvider;",
+          "modifiers": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#worldAccesses:Ljava/util/List;",
+          "kind": "field",
+          "name": "worldAccesses",
+          "descriptor": "Ljava/util/List;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#chunkProvider:Lnet/minecraft/world/chunk/IChunkProvider;",
+          "kind": "field",
+          "name": "chunkProvider",
+          "descriptor": "Lnet/minecraft/world/chunk/IChunkProvider;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#saveHandler:Lnet/minecraft/world/storage/ISaveHandler;",
+          "kind": "field",
+          "name": "saveHandler",
+          "descriptor": "Lnet/minecraft/world/storage/ISaveHandler;",
+          "modifiers": [
+            "protected",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#worldInfo:Lnet/minecraft/world/storage/WorldInfo;",
+          "kind": "field",
+          "name": "worldInfo",
+          "descriptor": "Lnet/minecraft/world/storage/WorldInfo;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#findingSpawnPoint:Z",
+          "kind": "field",
+          "name": "findingSpawnPoint",
+          "descriptor": "Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#mapStorage:Lnet/minecraft/world/storage/MapStorage;",
+          "kind": "field",
+          "name": "mapStorage",
+          "descriptor": "Lnet/minecraft/world/storage/MapStorage;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#villageCollectionObj:Lnet/minecraft/village/VillageCollection;",
+          "kind": "field",
+          "name": "villageCollectionObj",
+          "descriptor": "Lnet/minecraft/village/VillageCollection;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#villageSiegeObj:Lnet/minecraft/village/VillageSiege;",
+          "kind": "field",
+          "name": "villageSiegeObj",
+          "descriptor": "Lnet/minecraft/village/VillageSiege;",
+          "modifiers": [
+            "protected",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#theProfiler:Lnet/minecraft/profiler/Profiler;",
+          "kind": "field",
+          "name": "theProfiler",
+          "descriptor": "Lnet/minecraft/profiler/Profiler;",
+          "modifiers": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#worldScoreboard:Lnet/minecraft/scoreboard/Scoreboard;",
+          "kind": "field",
+          "name": "worldScoreboard",
+          "descriptor": "Lnet/minecraft/scoreboard/Scoreboard;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isClient:Z",
+          "kind": "field",
+          "name": "isClient",
+          "descriptor": "Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#activeChunkSet:Ljava/util/Set;",
+          "kind": "field",
+          "name": "activeChunkSet",
+          "descriptor": "Ljava/util/Set;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#spawnHostileMobs:Z",
+          "kind": "field",
+          "name": "spawnHostileMobs",
+          "descriptor": "Z",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#spawnPeacefulMobs:Z",
+          "kind": "field",
+          "name": "spawnPeacefulMobs",
+          "descriptor": "Z",
+          "modifiers": [
+            "protected"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/world/World;#getBiomeGenForCoords(II)Lnet/minecraft/world/biome/BiomeGenBase;",
+          "kind": "method",
+          "name": "getBiomeGenForCoords",
+          "descriptor": "(II)Lnet/minecraft/world/biome/BiomeGenBase;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getWorldChunkManager()Lnet/minecraft/world/biome/WorldChunkManager;",
+          "kind": "method",
+          "name": "getWorldChunkManager",
+          "descriptor": "()Lnet/minecraft/world/biome/WorldChunkManager;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#<init>(Lnet/minecraft/world/storage/ISaveHandler;Ljava/lang/String;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/world/WorldSettings;Lnet/minecraft/profiler/Profiler;)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/world/storage/ISaveHandler;Ljava/lang/String;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/world/WorldSettings;Lnet/minecraft/profiler/Profiler;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#<init>(Lnet/minecraft/world/storage/ISaveHandler;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/profiler/Profiler;)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "(Lnet/minecraft/world/storage/ISaveHandler;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/profiler/Profiler;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#createChunkProvider()Lnet/minecraft/world/chunk/IChunkProvider;",
+          "kind": "method",
+          "name": "createChunkProvider",
+          "descriptor": "()Lnet/minecraft/world/chunk/IChunkProvider;",
+          "modifiers": [
+            "protected",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#initialize(Lnet/minecraft/world/WorldSettings;)V",
+          "kind": "method",
+          "name": "initialize",
+          "descriptor": "(Lnet/minecraft/world/WorldSettings;)V",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setSpawnLocation()V",
+          "kind": "method",
+          "name": "setSpawnLocation",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getTopBlock(II)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "getTopBlock",
+          "descriptor": "(II)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getBlock(III)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "getBlock",
+          "descriptor": "(III)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isAirBlock(III)Z",
+          "kind": "method",
+          "name": "isAirBlock",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#blockExists(III)Z",
+          "kind": "method",
+          "name": "blockExists",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#doChunksNearChunkExist(IIII)Z",
+          "kind": "method",
+          "name": "doChunksNearChunkExist",
+          "descriptor": "(IIII)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#checkChunksExist(IIIIII)Z",
+          "kind": "method",
+          "name": "checkChunksExist",
+          "descriptor": "(IIIIII)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#chunkExists(II)Z",
+          "kind": "method",
+          "name": "chunkExists",
+          "descriptor": "(II)Z",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getChunkFromBlockCoords(II)Lnet/minecraft/world/chunk/Chunk;",
+          "kind": "method",
+          "name": "getChunkFromBlockCoords",
+          "descriptor": "(II)Lnet/minecraft/world/chunk/Chunk;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getChunkFromChunkCoords(II)Lnet/minecraft/world/chunk/Chunk;",
+          "kind": "method",
+          "name": "getChunkFromChunkCoords",
+          "descriptor": "(II)Lnet/minecraft/world/chunk/Chunk;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setBlock(IIILnet/minecraft/block/Block;II)Z",
+          "kind": "method",
+          "name": "setBlock",
+          "descriptor": "(IIILnet/minecraft/block/Block;II)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getBlockMetadata(III)I",
+          "kind": "method",
+          "name": "getBlockMetadata",
+          "descriptor": "(III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setBlockMetadataWithNotify(IIIII)Z",
+          "kind": "method",
+          "name": "setBlockMetadataWithNotify",
+          "descriptor": "(IIIII)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setBlockToAir(III)Z",
+          "kind": "method",
+          "name": "setBlockToAir",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147480_a(IIIZ)Z",
+          "kind": "method",
+          "name": "func_147480_a",
+          "descriptor": "(IIIZ)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setBlock(IIILnet/minecraft/block/Block;)Z",
+          "kind": "method",
+          "name": "setBlock",
+          "descriptor": "(IIILnet/minecraft/block/Block;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147471_g(III)V",
+          "kind": "method",
+          "name": "func_147471_g",
+          "descriptor": "(III)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#notifyBlockChange(IIILnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "notifyBlockChange",
+          "descriptor": "(IIILnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#markBlocksDirtyVertical(IIII)V",
+          "kind": "method",
+          "name": "markBlocksDirtyVertical",
+          "descriptor": "(IIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#markBlockRangeForRenderUpdate(IIIIII)V",
+          "kind": "method",
+          "name": "markBlockRangeForRenderUpdate",
+          "descriptor": "(IIIIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#notifyBlocksOfNeighborChange(IIILnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "notifyBlocksOfNeighborChange",
+          "descriptor": "(IIILnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147441_b(IIILnet/minecraft/block/Block;I)V",
+          "kind": "method",
+          "name": "func_147441_b",
+          "descriptor": "(IIILnet/minecraft/block/Block;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147460_e(IIILnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "func_147460_e",
+          "descriptor": "(IIILnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147477_a(IIILnet/minecraft/block/Block;)Z",
+          "kind": "method",
+          "name": "func_147477_a",
+          "descriptor": "(IIILnet/minecraft/block/Block;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#canBlockSeeTheSky(III)Z",
+          "kind": "method",
+          "name": "canBlockSeeTheSky",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getFullBlockLightValue(III)I",
+          "kind": "method",
+          "name": "getFullBlockLightValue",
+          "descriptor": "(III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getBlockLightValue(III)I",
+          "kind": "method",
+          "name": "getBlockLightValue",
+          "descriptor": "(III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getBlockLightValue_do(IIIZ)I",
+          "kind": "method",
+          "name": "getBlockLightValue_do",
+          "descriptor": "(IIIZ)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getHeightValue(II)I",
+          "kind": "method",
+          "name": "getHeightValue",
+          "descriptor": "(II)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getChunkHeightMapMinimum(II)I",
+          "kind": "method",
+          "name": "getChunkHeightMapMinimum",
+          "descriptor": "(II)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSkyBlockTypeBrightness(Lnet/minecraft/world/EnumSkyBlock;III)I",
+          "kind": "method",
+          "name": "getSkyBlockTypeBrightness",
+          "descriptor": "(Lnet/minecraft/world/EnumSkyBlock;III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSavedLightValue(Lnet/minecraft/world/EnumSkyBlock;III)I",
+          "kind": "method",
+          "name": "getSavedLightValue",
+          "descriptor": "(Lnet/minecraft/world/EnumSkyBlock;III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setLightValue(Lnet/minecraft/world/EnumSkyBlock;IIII)V",
+          "kind": "method",
+          "name": "setLightValue",
+          "descriptor": "(Lnet/minecraft/world/EnumSkyBlock;IIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147479_m(III)V",
+          "kind": "method",
+          "name": "func_147479_m",
+          "descriptor": "(III)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getLightBrightnessForSkyBlocks(IIII)I",
+          "kind": "method",
+          "name": "getLightBrightnessForSkyBlocks",
+          "descriptor": "(IIII)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getLightBrightness(III)F",
+          "kind": "method",
+          "name": "getLightBrightness",
+          "descriptor": "(III)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isDaytime()Z",
+          "kind": "method",
+          "name": "isDaytime",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#rayTraceBlocks(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;)Lnet/minecraft/util/MovingObjectPosition;",
+          "kind": "method",
+          "name": "rayTraceBlocks",
+          "descriptor": "(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;)Lnet/minecraft/util/MovingObjectPosition;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#rayTraceBlocks(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;Z)Lnet/minecraft/util/MovingObjectPosition;",
+          "kind": "method",
+          "name": "rayTraceBlocks",
+          "descriptor": "(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;Z)Lnet/minecraft/util/MovingObjectPosition;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147447_a(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;ZZZ)Lnet/minecraft/util/MovingObjectPosition;",
+          "kind": "method",
+          "name": "func_147447_a",
+          "descriptor": "(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;ZZZ)Lnet/minecraft/util/MovingObjectPosition;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playSoundAtEntity(Lnet/minecraft/entity/Entity;Ljava/lang/String;FF)V",
+          "kind": "method",
+          "name": "playSoundAtEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;Ljava/lang/String;FF)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playSoundToNearExcept(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;FF)V",
+          "kind": "method",
+          "name": "playSoundToNearExcept",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;FF)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playSoundEffect(DDDLjava/lang/String;FF)V",
+          "kind": "method",
+          "name": "playSoundEffect",
+          "descriptor": "(DDDLjava/lang/String;FF)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playSound(DDDLjava/lang/String;FFZ)V",
+          "kind": "method",
+          "name": "playSound",
+          "descriptor": "(DDDLjava/lang/String;FFZ)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playRecord(Ljava/lang/String;III)V",
+          "kind": "method",
+          "name": "playRecord",
+          "descriptor": "(Ljava/lang/String;III)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#spawnParticle(Ljava/lang/String;DDDDDD)V",
+          "kind": "method",
+          "name": "spawnParticle",
+          "descriptor": "(Ljava/lang/String;DDDDDD)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#addWeatherEffect(Lnet/minecraft/entity/Entity;)Z",
+          "kind": "method",
+          "name": "addWeatherEffect",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z",
+          "kind": "method",
+          "name": "spawnEntityInWorld",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#onEntityAdded(Lnet/minecraft/entity/Entity;)V",
+          "kind": "method",
+          "name": "onEntityAdded",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#onEntityRemoved(Lnet/minecraft/entity/Entity;)V",
+          "kind": "method",
+          "name": "onEntityRemoved",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#removeEntity(Lnet/minecraft/entity/Entity;)V",
+          "kind": "method",
+          "name": "removeEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#removePlayerEntityDangerously(Lnet/minecraft/entity/Entity;)V",
+          "kind": "method",
+          "name": "removePlayerEntityDangerously",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#addWorldAccess(Lnet/minecraft/world/IWorldAccess;)V",
+          "kind": "method",
+          "name": "addWorldAccess",
+          "descriptor": "(Lnet/minecraft/world/IWorldAccess;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#removeWorldAccess(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "kind": "method",
+          "name": "removeWorldAccess",
+          "descriptor": "(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getCollidingBoundingBoxes(Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "kind": "method",
+          "name": "getCollidingBoundingBoxes",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147461_a(F)I",
+          "kind": "method",
+          "name": "func_147461_a",
+          "descriptor": "(F)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#calculateSkylightSubtracted(Lnet/minecraft/world/IWorldAccess;)V",
+          "kind": "method",
+          "name": "calculateSkylightSubtracted",
+          "descriptor": "(Lnet/minecraft/world/IWorldAccess;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSunBrightness(F)F",
+          "kind": "method",
+          "name": "getSunBrightness",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSkyColor(Lnet/minecraft/entity/Entity;F)Lnet/minecraft/util/Vec3;",
+          "kind": "method",
+          "name": "getSkyColor",
+          "descriptor": "(Lnet/minecraft/entity/Entity;F)Lnet/minecraft/util/Vec3;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getCelestialAngle(F)F",
+          "kind": "method",
+          "name": "getCelestialAngle",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getMoonPhase()I",
+          "kind": "method",
+          "name": "getMoonPhase",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getCurrentMoonPhaseFactor()F",
+          "kind": "method",
+          "name": "getCurrentMoonPhaseFactor",
+          "descriptor": "()F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getCelestialAngleRadians(F)F",
+          "kind": "method",
+          "name": "getCelestialAngleRadians",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getCloudColour(F)Lnet/minecraft/util/Vec3;",
+          "kind": "method",
+          "name": "getCloudColour",
+          "descriptor": "(F)Lnet/minecraft/util/Vec3;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getFogColor(F)Lnet/minecraft/util/Vec3;",
+          "kind": "method",
+          "name": "getFogColor",
+          "descriptor": "(F)Lnet/minecraft/util/Vec3;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getPrecipitationHeight(II)I",
+          "kind": "method",
+          "name": "getPrecipitationHeight",
+          "descriptor": "(II)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getTopSolidOrLiquidBlock(II)I",
+          "kind": "method",
+          "name": "getTopSolidOrLiquidBlock",
+          "descriptor": "(II)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getStarBrightness(F)F",
+          "kind": "method",
+          "name": "getStarBrightness",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#scheduleBlockUpdate(IIILnet/minecraft/block/Block;I)V",
+          "kind": "method",
+          "name": "scheduleBlockUpdate",
+          "descriptor": "(IIILnet/minecraft/block/Block;I)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147454_a(IIILnet/minecraft/block/Block;II)V",
+          "kind": "method",
+          "name": "func_147454_a",
+          "descriptor": "(IIILnet/minecraft/block/Block;II)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147446_b(IIILnet/minecraft/block/Block;II)V",
+          "kind": "method",
+          "name": "func_147446_b",
+          "descriptor": "(IIILnet/minecraft/block/Block;II)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateEntities()V",
+          "kind": "method",
+          "name": "updateEntities",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147448_a(Ljava/util/Collection;)V",
+          "kind": "method",
+          "name": "func_147448_a",
+          "descriptor": "(Ljava/util/Collection;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateEntity(Lnet/minecraft/entity/Entity;)V",
+          "kind": "method",
+          "name": "updateEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateEntityWithOptionalForce(Lnet/minecraft/entity/Entity;Z)V",
+          "kind": "method",
+          "name": "updateEntityWithOptionalForce",
+          "descriptor": "(Lnet/minecraft/entity/Entity;Z)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#checkNoEntityCollision(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "kind": "method",
+          "name": "checkNoEntityCollision",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#checkNoEntityCollision(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/entity/Entity;)Z",
+          "kind": "method",
+          "name": "checkNoEntityCollision",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/entity/Entity;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#checkBlockCollision(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "kind": "method",
+          "name": "checkBlockCollision",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isAnyLiquid(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "kind": "method",
+          "name": "isAnyLiquid",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147470_e(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "kind": "method",
+          "name": "func_147470_e",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#handleMaterialAcceleration(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;Lnet/minecraft/entity/Entity;)Z",
+          "kind": "method",
+          "name": "handleMaterialAcceleration",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;Lnet/minecraft/entity/Entity;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isMaterialInBB(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;)Z",
+          "kind": "method",
+          "name": "isMaterialInBB",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isAABBInMaterial(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;)Z",
+          "kind": "method",
+          "name": "isAABBInMaterial",
+          "descriptor": "(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#createExplosion(Lnet/minecraft/entity/Entity;DDDFZ)Lnet/minecraft/world/Explosion;",
+          "kind": "method",
+          "name": "createExplosion",
+          "descriptor": "(Lnet/minecraft/entity/Entity;DDDFZ)Lnet/minecraft/world/Explosion;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#newExplosion(Lnet/minecraft/entity/Entity;DDDFZZ)Lnet/minecraft/world/Explosion;",
+          "kind": "method",
+          "name": "newExplosion",
+          "descriptor": "(Lnet/minecraft/entity/Entity;DDDFZZ)Lnet/minecraft/world/Explosion;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getBlockDensity(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/AxisAlignedBB;)F",
+          "kind": "method",
+          "name": "getBlockDensity",
+          "descriptor": "(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/AxisAlignedBB;)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#extinguishFire(Lnet/minecraft/entity/player/EntityPlayer;IIII)Z",
+          "kind": "method",
+          "name": "extinguishFire",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;IIII)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getDebugLoadedEntities()Ljava/lang/String;",
+          "kind": "method",
+          "name": "getDebugLoadedEntities",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getProviderName()Ljava/lang/String;",
+          "kind": "method",
+          "name": "getProviderName",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getTileEntity(III)Lnet/minecraft/tileentity/TileEntity;",
+          "kind": "method",
+          "name": "getTileEntity",
+          "descriptor": "(III)Lnet/minecraft/tileentity/TileEntity;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setTileEntity(IIILnet/minecraft/tileentity/TileEntity;)V",
+          "kind": "method",
+          "name": "setTileEntity",
+          "descriptor": "(IIILnet/minecraft/tileentity/TileEntity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#removeTileEntity(III)V",
+          "kind": "method",
+          "name": "removeTileEntity",
+          "descriptor": "(III)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147457_a(Lnet/minecraft/tileentity/TileEntity;)V",
+          "kind": "method",
+          "name": "func_147457_a",
+          "descriptor": "(Lnet/minecraft/tileentity/TileEntity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147469_q(III)Z",
+          "kind": "method",
+          "name": "func_147469_q",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#doesBlockHaveSolidTopSurface(Lnet/minecraft/world/IBlockAccess;III)Z",
+          "kind": "method",
+          "name": "doesBlockHaveSolidTopSurface",
+          "descriptor": "(Lnet/minecraft/world/IBlockAccess;III)Z",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isBlockNormalCubeDefault(IIIZ)Z",
+          "kind": "method",
+          "name": "isBlockNormalCubeDefault",
+          "descriptor": "(IIIZ)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#calculateInitialSkylight()V",
+          "kind": "method",
+          "name": "calculateInitialSkylight",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setAllowedSpawnTypes(ZZ)V",
+          "kind": "method",
+          "name": "setAllowedSpawnTypes",
+          "descriptor": "(ZZ)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#tick()V",
+          "kind": "method",
+          "name": "tick",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateWeather()V",
+          "kind": "method",
+          "name": "updateWeather",
+          "descriptor": "()V",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setActivePlayerChunksAndCheckLight()V",
+          "kind": "method",
+          "name": "setActivePlayerChunksAndCheckLight",
+          "descriptor": "()V",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_152379_p()I",
+          "kind": "method",
+          "name": "func_152379_p",
+          "descriptor": "()I",
+          "modifiers": [
+            "protected",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147467_a(IILnet/minecraft/world/chunk/Chunk;)V",
+          "kind": "method",
+          "name": "func_147467_a",
+          "descriptor": "(IILnet/minecraft/world/chunk/Chunk;)V",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147456_g()V",
+          "kind": "method",
+          "name": "func_147456_g",
+          "descriptor": "()V",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isBlockFreezable(III)Z",
+          "kind": "method",
+          "name": "isBlockFreezable",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isBlockFreezableNaturally(III)Z",
+          "kind": "method",
+          "name": "isBlockFreezableNaturally",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#canBlockFreeze(IIIZ)Z",
+          "kind": "method",
+          "name": "canBlockFreeze",
+          "descriptor": "(IIIZ)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147478_e(IIIZ)Z",
+          "kind": "method",
+          "name": "func_147478_e",
+          "descriptor": "(IIIZ)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147451_t(III)Z",
+          "kind": "method",
+          "name": "func_147451_t",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateLightByType(Lnet/minecraft/world/EnumSkyBlock;III)Z",
+          "kind": "method",
+          "name": "updateLightByType",
+          "descriptor": "(Lnet/minecraft/world/EnumSkyBlock;III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#tickUpdates(Z)Z",
+          "kind": "method",
+          "name": "tickUpdates",
+          "descriptor": "(Z)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getPendingBlockUpdates(Lnet/minecraft/world/chunk/Chunk;Z)Ljava/util/List;",
+          "kind": "method",
+          "name": "getPendingBlockUpdates",
+          "descriptor": "(Lnet/minecraft/world/chunk/Chunk;Z)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "kind": "method",
+          "name": "getEntitiesWithinAABBExcludingEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getEntitiesWithinAABBExcludingEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/command/IEntitySelector;)Ljava/util/List;",
+          "kind": "method",
+          "name": "getEntitiesWithinAABBExcludingEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/command/IEntitySelector;)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getEntitiesWithinAABB(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "kind": "method",
+          "name": "getEntitiesWithinAABB",
+          "descriptor": "(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#selectEntitiesWithinAABB(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/command/IEntitySelector;)Ljava/util/List;",
+          "kind": "method",
+          "name": "selectEntitiesWithinAABB",
+          "descriptor": "(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/command/IEntitySelector;)Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#findNearestEntityWithinAABB(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/entity/Entity;)Lnet/minecraft/entity/Entity;",
+          "kind": "method",
+          "name": "findNearestEntityWithinAABB",
+          "descriptor": "(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/entity/Entity;)Lnet/minecraft/entity/Entity;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getEntityByID(I)Lnet/minecraft/entity/Entity;",
+          "kind": "method",
+          "name": "getEntityByID",
+          "descriptor": "(I)Lnet/minecraft/entity/Entity;",
+          "modifiers": [
+            "public",
+            "abstract"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getLoadedEntityList()Ljava/util/List;",
+          "kind": "method",
+          "name": "getLoadedEntityList",
+          "descriptor": "()Ljava/util/List;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147476_b(IIILnet/minecraft/tileentity/TileEntity;)V",
+          "kind": "method",
+          "name": "func_147476_b",
+          "descriptor": "(IIILnet/minecraft/tileentity/TileEntity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#countEntities(Ljava/lang/Class;)I",
+          "kind": "method",
+          "name": "countEntities",
+          "descriptor": "(Ljava/lang/Class;)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#addLoadedEntities(Ljava/util/List;)V",
+          "kind": "method",
+          "name": "addLoadedEntities",
+          "descriptor": "(Ljava/util/List;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#unloadEntities(Ljava/util/List;)V",
+          "kind": "method",
+          "name": "unloadEntities",
+          "descriptor": "(Ljava/util/List;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#canPlaceEntityOnSide(Lnet/minecraft/block/Block;IIIZILnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;)Z",
+          "kind": "method",
+          "name": "canPlaceEntityOnSide",
+          "descriptor": "(Lnet/minecraft/block/Block;IIIZILnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getPathEntityToEntity(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;FZZZZ)Lnet/minecraft/pathfinding/PathEntity;",
+          "kind": "method",
+          "name": "getPathEntityToEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;FZZZZ)Lnet/minecraft/pathfinding/PathEntity;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getEntityPathToXYZ(Lnet/minecraft/entity/Entity;IIIFZZZZ)Lnet/minecraft/pathfinding/PathEntity;",
+          "kind": "method",
+          "name": "getEntityPathToXYZ",
+          "descriptor": "(Lnet/minecraft/entity/Entity;IIIFZZZZ)Lnet/minecraft/pathfinding/PathEntity;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isBlockProvidingPowerTo(IIII)I",
+          "kind": "method",
+          "name": "isBlockProvidingPowerTo",
+          "descriptor": "(IIII)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getBlockPowerInput(III)I",
+          "kind": "method",
+          "name": "getBlockPowerInput",
+          "descriptor": "(III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getIndirectPowerOutput(IIII)Z",
+          "kind": "method",
+          "name": "getIndirectPowerOutput",
+          "descriptor": "(IIII)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getIndirectPowerLevelTo(IIII)I",
+          "kind": "method",
+          "name": "getIndirectPowerLevelTo",
+          "descriptor": "(IIII)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isBlockIndirectlyGettingPowered(III)Z",
+          "kind": "method",
+          "name": "isBlockIndirectlyGettingPowered",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getStrongestIndirectPower(III)I",
+          "kind": "method",
+          "name": "getStrongestIndirectPower",
+          "descriptor": "(III)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getClosestPlayerToEntity(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+          "kind": "method",
+          "name": "getClosestPlayerToEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getClosestPlayer(DDDD)Lnet/minecraft/entity/player/EntityPlayer;",
+          "kind": "method",
+          "name": "getClosestPlayer",
+          "descriptor": "(DDDD)Lnet/minecraft/entity/player/EntityPlayer;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getClosestVulnerablePlayerToEntity(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+          "kind": "method",
+          "name": "getClosestVulnerablePlayerToEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getClosestVulnerablePlayer(DDDD)Lnet/minecraft/entity/player/EntityPlayer;",
+          "kind": "method",
+          "name": "getClosestVulnerablePlayer",
+          "descriptor": "(DDDD)Lnet/minecraft/entity/player/EntityPlayer;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getPlayerEntityByName(Ljava/lang/String;)Lnet/minecraft/entity/player/EntityPlayer;",
+          "kind": "method",
+          "name": "getPlayerEntityByName",
+          "descriptor": "(Ljava/lang/String;)Lnet/minecraft/entity/player/EntityPlayer;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_152378_a(Ljava/util/UUID;)Lnet/minecraft/entity/player/EntityPlayer;",
+          "kind": "method",
+          "name": "func_152378_a",
+          "descriptor": "(Ljava/util/UUID;)Lnet/minecraft/entity/player/EntityPlayer;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#sendQuittingDisconnectingPacket()V",
+          "kind": "method",
+          "name": "sendQuittingDisconnectingPacket",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#checkSessionLock()V",
+          "kind": "method",
+          "name": "checkSessionLock",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_82738_a(J)V",
+          "kind": "method",
+          "name": "func_82738_a",
+          "descriptor": "(J)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSeed()J",
+          "kind": "method",
+          "name": "getSeed",
+          "descriptor": "()J",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getTotalWorldTime()J",
+          "kind": "method",
+          "name": "getTotalWorldTime",
+          "descriptor": "()J",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getWorldTime()J",
+          "kind": "method",
+          "name": "getWorldTime",
+          "descriptor": "()J",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setWorldTime(J)V",
+          "kind": "method",
+          "name": "setWorldTime",
+          "descriptor": "(J)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSpawnPoint()Lnet/minecraft/util/ChunkCoordinates;",
+          "kind": "method",
+          "name": "getSpawnPoint",
+          "descriptor": "()Lnet/minecraft/util/ChunkCoordinates;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setSpawnLocation(III)V",
+          "kind": "method",
+          "name": "setSpawnLocation",
+          "descriptor": "(III)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#joinEntityInSurroundings(Lnet/minecraft/entity/Entity;)V",
+          "kind": "method",
+          "name": "joinEntityInSurroundings",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#canMineBlock(Lnet/minecraft/entity/player/EntityPlayer;III)Z",
+          "kind": "method",
+          "name": "canMineBlock",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setEntityState(Lnet/minecraft/entity/Entity;B)V",
+          "kind": "method",
+          "name": "setEntityState",
+          "descriptor": "(Lnet/minecraft/entity/Entity;B)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getChunkProvider()Lnet/minecraft/world/chunk/IChunkProvider;",
+          "kind": "method",
+          "name": "getChunkProvider",
+          "descriptor": "()Lnet/minecraft/world/chunk/IChunkProvider;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147452_c(IIILnet/minecraft/block/Block;II)V",
+          "kind": "method",
+          "name": "func_147452_c",
+          "descriptor": "(IIILnet/minecraft/block/Block;II)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getSaveHandler()Lnet/minecraft/world/storage/ISaveHandler;",
+          "kind": "method",
+          "name": "getSaveHandler",
+          "descriptor": "()Lnet/minecraft/world/storage/ISaveHandler;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getWorldInfo()Lnet/minecraft/world/storage/WorldInfo;",
+          "kind": "method",
+          "name": "getWorldInfo",
+          "descriptor": "()Lnet/minecraft/world/storage/WorldInfo;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getGameRules()Lnet/minecraft/world/GameRules;",
+          "kind": "method",
+          "name": "getGameRules",
+          "descriptor": "()Lnet/minecraft/world/GameRules;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#updateAllPlayersSleepingFlag()V",
+          "kind": "method",
+          "name": "updateAllPlayersSleepingFlag",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getWeightedThunderStrength(F)F",
+          "kind": "method",
+          "name": "getWeightedThunderStrength",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setThunderStrength(F)V",
+          "kind": "method",
+          "name": "setThunderStrength",
+          "descriptor": "(F)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getRainStrength(F)F",
+          "kind": "method",
+          "name": "getRainStrength",
+          "descriptor": "(F)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setRainStrength(F)V",
+          "kind": "method",
+          "name": "setRainStrength",
+          "descriptor": "(F)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isThundering()Z",
+          "kind": "method",
+          "name": "isThundering",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isRaining()Z",
+          "kind": "method",
+          "name": "isRaining",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#canLightningStrikeAt(III)Z",
+          "kind": "method",
+          "name": "canLightningStrikeAt",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#isBlockHighHumidity(III)Z",
+          "kind": "method",
+          "name": "isBlockHighHumidity",
+          "descriptor": "(III)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setItemData(Ljava/lang/String;Lnet/minecraft/world/WorldSavedData;)V",
+          "kind": "method",
+          "name": "setItemData",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/world/WorldSavedData;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#loadItemData(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/WorldSavedData;",
+          "kind": "method",
+          "name": "loadItemData",
+          "descriptor": "(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/WorldSavedData;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getUniqueDataId(Ljava/lang/String;)I",
+          "kind": "method",
+          "name": "getUniqueDataId",
+          "descriptor": "(Ljava/lang/String;)I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playBroadcastSound(IIIII)V",
+          "kind": "method",
+          "name": "playBroadcastSound",
+          "descriptor": "(IIIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playAuxSFX(IIIII)V",
+          "kind": "method",
+          "name": "playAuxSFX",
+          "descriptor": "(IIIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#playAuxSFXAtEntity(Lnet/minecraft/entity/player/EntityPlayer;IIIII)V",
+          "kind": "method",
+          "name": "playAuxSFXAtEntity",
+          "descriptor": "(Lnet/minecraft/entity/player/EntityPlayer;IIIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getHeight()I",
+          "kind": "method",
+          "name": "getHeight",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getActualHeight()I",
+          "kind": "method",
+          "name": "getActualHeight",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#setRandomSeed(III)Ljava/util/Random;",
+          "kind": "method",
+          "name": "setRandomSeed",
+          "descriptor": "(III)Ljava/util/Random;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#findClosestStructure(Ljava/lang/String;III)Lnet/minecraft/world/ChunkPosition;",
+          "kind": "method",
+          "name": "findClosestStructure",
+          "descriptor": "(Ljava/lang/String;III)Lnet/minecraft/world/ChunkPosition;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#extendedLevelsInChunkCache()Z",
+          "kind": "method",
+          "name": "extendedLevelsInChunkCache",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getHorizon()D",
+          "kind": "method",
+          "name": "getHorizon",
+          "descriptor": "()D",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#addWorldInfoToCrashReport(Lnet/minecraft/crash/CrashReport;)Lnet/minecraft/crash/CrashReportCategory;",
+          "kind": "method",
+          "name": "addWorldInfoToCrashReport",
+          "descriptor": "(Lnet/minecraft/crash/CrashReport;)Lnet/minecraft/crash/CrashReportCategory;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#destroyBlockInWorldPartially(IIIII)V",
+          "kind": "method",
+          "name": "destroyBlockInWorldPartially",
+          "descriptor": "(IIIII)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getCurrentDate()Ljava/util/Calendar;",
+          "kind": "method",
+          "name": "getCurrentDate",
+          "descriptor": "()Ljava/util/Calendar;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#makeFireworks(DDDDDDLnet/minecraft/nbt/NBTTagCompound;)V",
+          "kind": "method",
+          "name": "makeFireworks",
+          "descriptor": "(DDDDDDLnet/minecraft/nbt/NBTTagCompound;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#getScoreboard()Lnet/minecraft/scoreboard/Scoreboard;",
+          "kind": "method",
+          "name": "getScoreboard",
+          "descriptor": "()Lnet/minecraft/scoreboard/Scoreboard;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147453_f(IIILnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "func_147453_f",
+          "descriptor": "(IIILnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147462_b(DDD)F",
+          "kind": "method",
+          "name": "func_147462_b",
+          "descriptor": "(DDD)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147473_B(III)F",
+          "kind": "method",
+          "name": "func_147473_B",
+          "descriptor": "(III)F",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/world/World;#func_147450_X()V",
+          "kind": "method",
+          "name": "func_147450_X",
+          "descriptor": "()V",
           "modifiers": [
             "public"
           ]
