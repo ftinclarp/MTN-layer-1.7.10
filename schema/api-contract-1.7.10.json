@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 16,
-  "contract_hash": "sha256:6904149b423db4235b4a3044ffa553153041075009c21bf041a7b70fb8681801",
+  "contract_revision": 17,
+  "contract_hash": "sha256:6f3b6bca9f6c1e50a1c94b4f7d82460ff1bc1b25b931fed0a3f129b2b716a3e5",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -5262,6 +5262,266 @@
           "kind": "method",
           "name": "getItemIconName",
           "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraft/tileentity/TileEntity;",
+      "kind": "class",
+      "fqn": "net.minecraft.tileentity.TileEntity",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.tileentity.TileEntity",
+      "modifiers": [
+        "public",
+        "abstract"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#worldObj:Lnet/minecraft/world/World;",
+          "kind": "field",
+          "name": "worldObj",
+          "descriptor": "Lnet/minecraft/world/World;",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#field_145851_c:I",
+          "kind": "field",
+          "name": "field_145851_c",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#field_145848_d:I",
+          "kind": "field",
+          "name": "field_145848_d",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#field_145849_e:I",
+          "kind": "field",
+          "name": "field_145849_e",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#tileEntityInvalid:Z",
+          "kind": "field",
+          "name": "tileEntityInvalid",
+          "descriptor": "Z",
+          "modifiers": [
+            "protected"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#blockMetadata:I",
+          "kind": "field",
+          "name": "blockMetadata",
+          "descriptor": "I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#blockType:Lnet/minecraft/block/Block;",
+          "kind": "field",
+          "name": "blockType",
+          "descriptor": "Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#getWorldObj()Lnet/minecraft/world/World;",
+          "kind": "method",
+          "name": "getWorldObj",
+          "descriptor": "()Lnet/minecraft/world/World;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#setWorldObj(Lnet/minecraft/world/World;)V",
+          "kind": "method",
+          "name": "setWorldObj",
+          "descriptor": "(Lnet/minecraft/world/World;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#hasWorldObj()Z",
+          "kind": "method",
+          "name": "hasWorldObj",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#readFromNBT(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "kind": "method",
+          "name": "readFromNBT",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#writeToNBT(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "kind": "method",
+          "name": "writeToNBT",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#updateEntity()V",
+          "kind": "method",
+          "name": "updateEntity",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#createAndLoadEntity(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/tileentity/TileEntity;",
+          "kind": "method",
+          "name": "createAndLoadEntity",
+          "descriptor": "(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/tileentity/TileEntity;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#getBlockMetadata()I",
+          "kind": "method",
+          "name": "getBlockMetadata",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#onInventoryChanged()V",
+          "kind": "method",
+          "name": "onInventoryChanged",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#getDistanceFrom(DDD)D",
+          "kind": "method",
+          "name": "getDistanceFrom",
+          "descriptor": "(DDD)D",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#getMaxRenderDistanceSquared()D",
+          "kind": "method",
+          "name": "getMaxRenderDistanceSquared",
+          "descriptor": "()D",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#getBlockType()Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "getBlockType",
+          "descriptor": "()Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#getDescriptionPacket()Lnet/minecraft/network/Packet;",
+          "kind": "method",
+          "name": "getDescriptionPacket",
+          "descriptor": "()Lnet/minecraft/network/Packet;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#isInvalid()Z",
+          "kind": "method",
+          "name": "isInvalid",
+          "descriptor": "()Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#invalidate()V",
+          "kind": "method",
+          "name": "invalidate",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#validate()V",
+          "kind": "method",
+          "name": "validate",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#receiveClientEvent(II)Z",
+          "kind": "method",
+          "name": "receiveClientEvent",
+          "descriptor": "(II)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#updateContainingBlockInfo()V",
+          "kind": "method",
+          "name": "updateContainingBlockInfo",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/tileentity/TileEntity;#func_145828_a(Lnet/minecraft/crash/CrashReportCategory;)V",
+          "kind": "method",
+          "name": "func_145828_a",
+          "descriptor": "(Lnet/minecraft/crash/CrashReportCategory;)V",
           "modifiers": [
             "public"
           ]
