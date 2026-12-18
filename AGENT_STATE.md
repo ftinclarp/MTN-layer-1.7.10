@@ -35,3 +35,24 @@ Rules for the agent:
 - One task = one file or one function. Read only what the task names.
 - If blocked, output BLOCKED: <reason> and stop.
 - Output format is set per task (diff / JSON / list).
+
+## Test-author mode (2026-12-18)
+
+Only tests + schema. src/main is frozen and owned by a later implementer.
+Consequence: ALL T1 tests are reflection-based
+  (Class.forName / getMethod / getField / invoke).
+No compile-time references to implementation types — otherwise the whole
+test source-set fails to compile and previously-green tests regress.
+Red tests are expected and correct (ClassNotFoundException, NoSuchMethod).
+
+## TDD rule
+
+commit adds schema + T0 + T1 FIRST, impl AFTER (by someone else).
+If a T1 assertion passes against an unimplemented class — assertion wrong.
+Oracle toString of fresh tags: "0b", "\"\"", "[0 bytes]", "{}", not type name.
+
+## Oracle (do not re-decompile)
+
+vanilla: ~/mtn-archive/2026-12-16/MTN-layer-1.7.10/mc_src/minecraft/net/minecraft/
+forge:   ~/mtn-archive/2026-12-16/forge_mcp_src/
+javap:   ~/mtn-archive/2026-12-16/oracle-javap-v1.txt
