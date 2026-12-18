@@ -61,4 +61,46 @@ class OreDictionaryBehaviorTest {
         Object outOfRange = c.getMethod("getOreName", int.class).invoke(null, 1_000_000);
         Assertions.assertEquals("Unknown", outOfRange);
     }
+
+    @Test
+    void doesOreNameExistIsFalseForUnknownName() throws Exception {
+        // oracle OreDictionary.java:414-417:
+        //   return nameToId.get(name) != null;   // null -> false
+        Class<?> c = cls(FQN);
+        Assertions.assertFalse((Boolean) c.getMethod("doesOreNameExist", String.class)
+            .invoke(null, "zzz_unknown_ore"));
+    }
+
+    @Test
+    void getOresUnknownReturnsEmptyListConstant() throws Exception {
+        // oracle OreDictionary.java:396-401: with alwaysCreateEntry=false an
+        // unknown name takes the `: EMPTY_LIST` branch, returning the EMPTY_LIST
+        // constant itself (identity, not a copy).
+        Class<?> c = cls(FQN);
+        Object empty = c.getField("EMPTY_LIST").get(null);
+        Object ores = c.getMethod("getOres", String.class, boolean.class)
+            .invoke(null, "zzz_unknown_ore", false);
+        Assertions.assertSame(empty, ores, "getOres(unknown,false) must return EMPTY_LIST");
+    }
+
+    @Test
+    void getOreNamesListsExactlyTheRegisteredNames() throws Exception {
+        // oracle OreDictionary.java:424-427:
+        //   return idToName.toArray(new String[idToName.size()]);
+        // registerOre keeps idToName and nameToId in sync, so every returned
+        // name satisfies doesOreNameExist(name) and an unknown probe is absent.
+        // (idToName is non-empty after this class's own static init runs
+        //  initVanillaEntries(), OreDictionary.java:55-56, so no "empty" claim.)
+        Class<?> c = cls(FQN);
+        Object names = c.getMethod("getOreNames").invoke(null);
+        Assertions.assertInstanceOf(String[].class, names, "getOreNames() returns String[]");
+        String[] arr = (String[]) names;
+        for (String n : arr) {
+            Assertions.assertTrue((Boolean) c.getMethod("doesOreNameExist", String.class)
+                    .invoke(null, n),
+                "registered name missing from nameToId: " + n);
+        }
+        Assertions.assertFalse((Boolean) c.getMethod("doesOreNameExist", String.class)
+            .invoke(null, "zzz_unknown_ore"), "unknown ore name must not be registered");
+    }
 }

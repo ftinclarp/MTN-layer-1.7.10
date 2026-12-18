@@ -70,3 +70,13 @@ javap:   ~/mtn-archive/2026-12-16/oracle-javap-v1.txt
     * new Block(Material.air)  -> false  (MaterialTransparent.blocksMovement()
       ==false -> isOpaque()==false)
   Both assertions are oracle-derived (no guessed values).
+
+- GameRegistry find*/makeItemStack & OreDictionary doesOreNameExist/getOres/
+  getOreNames T1 added (oracle-cited). NOTE: OreDictionary.getOreNames()
+  cannot assert "empty on fresh state" — its OWN static init runs
+  initVanillaEntries() (OreDictionary.java:55-56), so the dictionaries are
+  populated at class load. Tests instead assert oracle invariants that hold
+  whatever the registries contain (unknown-name probes + idToName/nameToId
+  sync). GameData delegation: findBlock/findItem/findItemStack/unknown-item
+  makeItemStack return null per oracle; they require GameData at impl time
+  (GameRegistry cannot compile without it).

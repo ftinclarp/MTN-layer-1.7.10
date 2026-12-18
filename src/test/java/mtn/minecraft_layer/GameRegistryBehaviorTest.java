@@ -76,4 +76,56 @@ class GameRegistryBehaviorTest {
         Assertions.assertEquals(5, (int) fuel.invoke(gr, (Object) null),
             "handlers 5 and 2 -> max is 5");
     }
+
+    @Test
+    void makeItemStackRejectsNullItemName() throws Exception {
+        // oracle GameRegistry.java:524-525:
+        //   if (itemName == null) throw new IllegalArgumentException(
+        //          "The itemName cannot be null");
+        Class<?> c = cls(FQN);
+        Method m = c.getMethod("makeItemStack",
+            String.class, int.class, int.class, String.class);
+        java.lang.reflect.InvocationTargetException ite =
+            Assertions.assertThrows(java.lang.reflect.InvocationTargetException.class,
+                () -> m.invoke(null, new Object[]{null, 0, 0, null}));
+        Assertions.assertInstanceOf(IllegalArgumentException.class, ite.getCause());
+    }
+
+    @Test
+    void makeItemStackReturnsNullForUnknownItem() throws Exception {
+        // oracle GameRegistry.java:522-529: registry lookup of an unknown name
+        // returns null and the method returns null before any NBT parsing.
+        Class<?> c = cls(FQN);
+        Method m = c.getMethod("makeItemStack",
+            String.class, int.class, int.class, String.class);
+        Assertions.assertNull(m.invoke(null, new Object[]{"zzzmod:zzzitem", 0, 1, null}));
+    }
+
+    @Test
+    void findItemStackReturnsNullForUnknown() throws Exception {
+        // oracle GameRegistry.java:365-374:
+        //   ItemStack found = GameData.findItemStack(modId, name);
+        //   if (found != null) {...} return null;
+        Class<?> c = cls(FQN);
+        Method m = c.getMethod("findItemStack", String.class, String.class, int.class);
+        Assertions.assertNull(m.invoke(null, "zzzmod", "zzzitem", 1));
+    }
+
+    @Test
+    void findBlockReturnsNullForUnknown() throws Exception {
+        // oracle GameRegistry.java:325-333:
+        //   return GameData.findBlock(modId, name);  (null for unknown key)
+        Class<?> c = cls(FQN);
+        Method m = c.getMethod("findBlock", String.class, String.class);
+        Assertions.assertNull(m.invoke(null, "zzzmod", "zzzitem"));
+    }
+
+    @Test
+    void findItemReturnsNullForUnknown() throws Exception {
+        // oracle GameRegistry.java:336-344:
+        //   return GameData.findItem(modId, name);  (null for unknown key)
+        Class<?> c = cls(FQN);
+        Method m = c.getMethod("findItem", String.class, String.class);
+        Assertions.assertNull(m.invoke(null, "zzzmod", "zzzitem"));
+    }
 }
