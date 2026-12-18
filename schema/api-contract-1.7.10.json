@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 19,
-  "contract_hash": "sha256:b1c9d4f9e78fbd5517cf29ed6b9ad26cdbbe411c61fdca2821476df2dcc8d3c9",
+  "contract_revision": 20,
+  "contract_hash": "sha256:263857af54688419beae92b69b011425f584d9d9e65b7771be731d556a81c753",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -7837,6 +7837,232 @@
           "kind": "method",
           "name": "makeItemStack",
           "descriptor": "(Ljava/lang/String;IILjava/lang/String;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraftforge/oredict/OreDictionary;",
+      "kind": "class",
+      "fqn": "net.minecraftforge.oredict.OreDictionary",
+      "layer_fqn": "mtn.forge_layer.net.minecraftforge.oredict.OreDictionary",
+      "modifiers": [
+        "public"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#EMPTY_LIST:Ljava/util/ArrayList;",
+          "kind": "field",
+          "name": "EMPTY_LIST",
+          "descriptor": "Ljava/util/ArrayList;",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#WILDCARD_VALUE:I",
+          "kind": "field",
+          "name": "WILDCARD_VALUE",
+          "descriptor": "I",
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#initVanillaEntries()V",
+          "kind": "method",
+          "name": "initVanillaEntries",
+          "descriptor": "()V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOreID(Ljava/lang/String;)I",
+          "kind": "method",
+          "name": "getOreID",
+          "descriptor": "(Ljava/lang/String;)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOreName(I)Ljava/lang/String;",
+          "kind": "method",
+          "name": "getOreName",
+          "descriptor": "(I)Ljava/lang/String;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOreID(Lnet/minecraft/item/ItemStack;)I",
+          "kind": "method",
+          "name": "getOreID",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOreIDs(Lnet/minecraft/item/ItemStack;)[I",
+          "kind": "method",
+          "name": "getOreIDs",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;)[I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOres(Ljava/lang/String;)Ljava/util/ArrayList;",
+          "kind": "method",
+          "name": "getOres",
+          "descriptor": "(Ljava/lang/String;)Ljava/util/ArrayList;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOres(Ljava/lang/String;Z)Ljava/util/List;",
+          "kind": "method",
+          "name": "getOres",
+          "descriptor": "(Ljava/lang/String;Z)Ljava/util/List;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#doesOreNameExist(Ljava/lang/String;)Z",
+          "kind": "method",
+          "name": "doesOreNameExist",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOreNames()[Ljava/lang/String;",
+          "kind": "method",
+          "name": "getOreNames",
+          "descriptor": "()[Ljava/lang/String;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#getOres(Ljava/lang/Integer;)Ljava/util/ArrayList;",
+          "kind": "method",
+          "name": "getOres",
+          "descriptor": "(Ljava/lang/Integer;)Ljava/util/ArrayList;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#itemMatches(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Z)Z",
+          "kind": "method",
+          "name": "itemMatches",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Z)Z",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#registerOre(Ljava/lang/String;Lnet/minecraft/item/Item;)V",
+          "kind": "method",
+          "name": "registerOre",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/item/Item;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#registerOre(Ljava/lang/String;Lnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "registerOre",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#registerOre(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V",
+          "kind": "method",
+          "name": "registerOre",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#registerOre(ILnet/minecraft/item/Item;)V",
+          "kind": "method",
+          "name": "registerOre",
+          "descriptor": "(ILnet/minecraft/item/Item;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#registerOre(ILnet/minecraft/block/Block;)V",
+          "kind": "method",
+          "name": "registerOre",
+          "descriptor": "(ILnet/minecraft/block/Block;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#registerOre(ILnet/minecraft/item/ItemStack;)V",
+          "kind": "method",
+          "name": "registerOre",
+          "descriptor": "(ILnet/minecraft/item/ItemStack;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lnet/minecraftforge/oredict/OreDictionary;#rebakeMap()V",
+          "kind": "method",
+          "name": "rebakeMap",
+          "descriptor": "()V",
           "modifiers": [
             "public",
             "static"
