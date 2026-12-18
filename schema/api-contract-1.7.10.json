@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 18,
-  "contract_hash": "sha256:ceeabcd3aca8f7d798d1794a19f07bdb0aff4b454a03dadff651dd2d92819b93",
+  "contract_revision": 19,
+  "contract_hash": "sha256:b1c9d4f9e78fbd5517cf29ed6b9ad26cdbbe411c61fdca2821476df2dcc8d3c9",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -7547,6 +7547,299 @@
           "descriptor": "()V",
           "modifiers": [
             "public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lcpw/mods/fml/common/registry/GameRegistry;",
+      "kind": "class",
+      "fqn": "cpw.mods.fml.common.registry.GameRegistry",
+      "layer_fqn": "mtn.forge_layer.cpw.mods.fml.common.registry.GameRegistry",
+      "modifiers": [
+        "public"
+      ],
+      "super": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerWorldGenerator(Lcpw/mods/fml/common/IWorldGenerator;I)V",
+          "kind": "method",
+          "name": "registerWorldGenerator",
+          "descriptor": "(Lcpw/mods/fml/common/IWorldGenerator;I)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#generateWorld(IILnet/minecraft/world/World;Lnet/minecraft/world/chunk/IChunkProvider;Lnet/minecraft/world/chunk/IChunkProvider;)V",
+          "kind": "method",
+          "name": "generateWorld",
+          "descriptor": "(IILnet/minecraft/world/World;Lnet/minecraft/world/chunk/IChunkProvider;Lnet/minecraft/world/chunk/IChunkProvider;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerItem(Lnet/minecraft/item/Item;Ljava/lang/String;)V",
+          "kind": "method",
+          "name": "registerItem",
+          "descriptor": "(Lnet/minecraft/item/Item;Ljava/lang/String;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerItem(Lnet/minecraft/item/Item;Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/item/Item;",
+          "kind": "method",
+          "name": "registerItem",
+          "descriptor": "(Lnet/minecraft/item/Item;Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/item/Item;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addSubstitutionAlias(Ljava/lang/String;Lcpw/mods/fml/common/registry/GameRegistry$Type;Ljava/lang/Object;)V",
+          "kind": "method",
+          "name": "addSubstitutionAlias",
+          "descriptor": "(Ljava/lang/String;Lcpw/mods/fml/common/registry/GameRegistry$Type;Ljava/lang/Object;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerBlock(Lnet/minecraft/block/Block;Ljava/lang/String;)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "registerBlock",
+          "descriptor": "(Lnet/minecraft/block/Block;Ljava/lang/String;)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerBlock(Lnet/minecraft/block/Block;Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "registerBlock",
+          "descriptor": "(Lnet/minecraft/block/Block;Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerBlock(Lnet/minecraft/block/Block;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "registerBlock",
+          "descriptor": "(Lnet/minecraft/block/Block;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerBlock(Lnet/minecraft/block/Block;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "registerBlock",
+          "descriptor": "(Lnet/minecraft/block/Block;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addRecipe(Lnet/minecraft/item/ItemStack;[Ljava/lang/Object;)V",
+          "kind": "method",
+          "name": "addRecipe",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;[Ljava/lang/Object;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addShapedRecipe(Lnet/minecraft/item/ItemStack;[Ljava/lang/Object;)Lnet/minecraft/item/crafting/IRecipe;",
+          "kind": "method",
+          "name": "addShapedRecipe",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;[Ljava/lang/Object;)Lnet/minecraft/item/crafting/IRecipe;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addShapelessRecipe(Lnet/minecraft/item/ItemStack;[Ljava/lang/Object;)V",
+          "kind": "method",
+          "name": "addShapelessRecipe",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;[Ljava/lang/Object;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addRecipe(Lnet/minecraft/item/crafting/IRecipe;)V",
+          "kind": "method",
+          "name": "addRecipe",
+          "descriptor": "(Lnet/minecraft/item/crafting/IRecipe;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addSmelting(Lnet/minecraft/block/Block;Lnet/minecraft/item/ItemStack;F)V",
+          "kind": "method",
+          "name": "addSmelting",
+          "descriptor": "(Lnet/minecraft/block/Block;Lnet/minecraft/item/ItemStack;F)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addSmelting(Lnet/minecraft/item/Item;Lnet/minecraft/item/ItemStack;F)V",
+          "kind": "method",
+          "name": "addSmelting",
+          "descriptor": "(Lnet/minecraft/item/Item;Lnet/minecraft/item/ItemStack;F)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#addSmelting(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V",
+          "kind": "method",
+          "name": "addSmelting",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerTileEntity(Ljava/lang/Class;Ljava/lang/String;)V",
+          "kind": "method",
+          "name": "registerTileEntity",
+          "descriptor": "(Ljava/lang/Class;Ljava/lang/String;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerTileEntityWithAlternatives(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/String;)V",
+          "kind": "method",
+          "name": "registerTileEntityWithAlternatives",
+          "descriptor": "(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/String;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerFuelHandler(Lcpw/mods/fml/common/IFuelHandler;)V",
+          "kind": "method",
+          "name": "registerFuelHandler",
+          "descriptor": "(Lcpw/mods/fml/common/IFuelHandler;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#getFuelValue(Lnet/minecraft/item/ItemStack;)I",
+          "kind": "method",
+          "name": "getFuelValue",
+          "descriptor": "(Lnet/minecraft/item/ItemStack;)I",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#findBlock(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/block/Block;",
+          "kind": "method",
+          "name": "findBlock",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/block/Block;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#findItem(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/item/Item;",
+          "kind": "method",
+          "name": "findItem",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/item/Item;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#registerCustomItemStack(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V",
+          "kind": "method",
+          "name": "registerCustomItemStack",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#findItemStack(Ljava/lang/String;Ljava/lang/String;I)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "findItemStack",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;I)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#findUniqueIdentifierFor(Lnet/minecraft/block/Block;)Lcpw/mods/fml/common/registry/GameRegistry$UniqueIdentifier;",
+          "kind": "method",
+          "name": "findUniqueIdentifierFor",
+          "descriptor": "(Lnet/minecraft/block/Block;)Lcpw/mods/fml/common/registry/GameRegistry$UniqueIdentifier;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#findUniqueIdentifierFor(Lnet/minecraft/item/Item;)Lcpw/mods/fml/common/registry/GameRegistry$UniqueIdentifier;",
+          "kind": "method",
+          "name": "findUniqueIdentifierFor",
+          "descriptor": "(Lnet/minecraft/item/Item;)Lcpw/mods/fml/common/registry/GameRegistry$UniqueIdentifier;",
+          "modifiers": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "id": "Lcpw/mods/fml/common/registry/GameRegistry;#makeItemStack(Ljava/lang/String;IILjava/lang/String;)Lnet/minecraft/item/ItemStack;",
+          "kind": "method",
+          "name": "makeItemStack",
+          "descriptor": "(Ljava/lang/String;IILjava/lang/String;)Lnet/minecraft/item/ItemStack;",
+          "modifiers": [
+            "public",
+            "static"
           ]
         }
       ]
