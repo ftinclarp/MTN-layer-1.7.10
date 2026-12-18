@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mc_version": "1.7.10",
   "forge_version": "10.13.4.1614",
-  "contract_revision": 9,
-  "contract_hash": "sha256:591bc4b7fa66e7ae63d46012bc62d32dd10c6813284b784934c0af70b44aeee0",
+  "contract_revision": 10,
+  "contract_hash": "sha256:70785dcc5129a74ca023eaabc20c7eca082f57fc61eeea6fe90dc951d1220b01",
   "source": "mc_src 1.7.10 MCP + forge 10.13.4.1614 RFG genSources",
   "relocation": [
     {
@@ -1747,6 +1747,104 @@
           "kind": "method",
           "name": "func_150285_a_",
           "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lnet/minecraft/nbt/NBTTagByteArray;",
+      "kind": "class",
+      "fqn": "net.minecraft.nbt.NBTTagByteArray",
+      "layer_fqn": "mtn.minecraft_layer.net.minecraft.nbt.NBTTagByteArray",
+      "modifiers": [
+        "public"
+      ],
+      "super": "Lnet/minecraft/nbt/NBTBase;",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#<init>()V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "()V",
+          "modifiers": []
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#<init>([B)V",
+          "kind": "method",
+          "name": "<init>",
+          "descriptor": "([B)V",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#write(Ljava/io/DataOutput;)V",
+          "kind": "method",
+          "name": "write",
+          "descriptor": "(Ljava/io/DataOutput;)V",
+          "modifiers": []
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#func_152446_a(Ljava/io/DataInput;ILnet/minecraft/nbt/NBTSizeTracker;)V",
+          "kind": "method",
+          "name": "func_152446_a",
+          "descriptor": "(Ljava/io/DataInput;ILnet/minecraft/nbt/NBTSizeTracker;)V",
+          "modifiers": []
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#getId()B",
+          "kind": "method",
+          "name": "getId",
+          "descriptor": "()B",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#toString()Ljava/lang/String;",
+          "kind": "method",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#copy()Lnet/minecraft/nbt/NBTBase;",
+          "kind": "method",
+          "name": "copy",
+          "descriptor": "()Lnet/minecraft/nbt/NBTBase;",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#equals(Ljava/lang/Object;)Z",
+          "kind": "method",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#hashCode()I",
+          "kind": "method",
+          "name": "hashCode",
+          "descriptor": "()I",
+          "modifiers": [
+            "public"
+          ]
+        },
+        {
+          "id": "Lnet/minecraft/nbt/NBTTagByteArray;#func_150292_c()[B",
+          "kind": "method",
+          "name": "func_150292_c",
+          "descriptor": "()[B",
           "modifiers": [
             "public"
           ]
