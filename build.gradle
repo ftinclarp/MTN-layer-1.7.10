@@ -3,11 +3,11 @@
 //
 // Inputs live IN THIS REPO (no sandbox paths), staged into gitignored build/intermediates by
 // prepareLayerInputs and consumed by assembleLayer from there:
-//   payload/forge-phantom-1.7.10.jar    relocated vanilla + Forge/FML (mtn/minecraft_layer/** +
+//   vendored/forge-phantom-1.7.10.jar   relocated vanilla + Forge/FML (mtn/minecraft_layer/** +
 //                                       mtn/forge_layer/**; 1847 + 812 classes)
-//   payload/launchwrapper-1.12-phantom.jar  relocated launchwrapper
+//   vendored/launchwrapper-1.12-phantom.jar  relocated launchwrapper
 //                                       (mtn/minecraft_layer/net/minecraft/launchwrapper/**, 15 classes)
-//   payload/Start.class                 single canonical entry class (only survivor of the old
+//   vendored/Start.class                single canonical entry class (only survivor of the old
 //                                       payload/classes/, which was fully redundant with forge-phantom)
 //   payload/mods/*.jar                  example 1.7.10 mod jars (runtime mods dir; NOT merged in)
 //
@@ -29,7 +29,7 @@ java {
     toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
 
-def payloadDir  = file('payload')
+def vendoredDir = file('vendored')
 def stagingDir  = layout.buildDirectory.dir('intermediates/layer')
 def layerOut    = layout.buildDirectory.file('libs/mtn-layer-1.7.10.jar')
 
@@ -40,7 +40,7 @@ tasks.named('jar') { enabled = false }   // the layer is assembled below, not co
 def prepareLayerInputs = tasks.register('prepareLayerInputs', Sync) {
     group = 'build'
     description = 'Stage payload inputs into build/intermediates/layer (consumed by assembleLayer).'
-    from(payloadDir) {
+    from(vendoredDir) {
         include 'forge-phantom-1.7.10.jar'
         include 'launchwrapper-1.12-phantom.jar'
         include 'Start.class'
