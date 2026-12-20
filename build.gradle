@@ -1,12 +1,23 @@
-// MTN-MIGRATE-001: MTN-layer-1.7.10 — the heavy, stable versioned payload: relocated MC 1.7.10 +
-// Forge/FML + launchwrapper, as ONE first-wins-merged jar (byte-equivalent to the runtime URL
-// order it replaces: forge-phantom -> launchwrapper-1.12-phantom -> payload/classes).
+// MTN-LAYER-PACK-001: MTN-layer-1.7.10 — the heavy, stable versioned payload: relocated MC 1.7.10 +
+// Forge/FML + launchwrapper, as ONE first-wins-merged jar (build/libs/mtn-layer-1.7.10.jar).
 //
-// Inputs live IN THIS REPO (no sandbox paths):
-//   payload/forge-phantom-1.7.10.jar
-//   payload/launchwrapper-1.12-phantom.jar
-//   payload/classes/**                (relocated 1.7.10 classes, 1806 files)
-//   payload/mods/*.jar                (example 1.7.10 mod jars)
+// Inputs live IN THIS REPO (no sandbox paths), staged into gitignored build/intermediates by
+// prepareLayerInputs and consumed by assembleLayer from there:
+//   payload/forge-phantom-1.7.10.jar    relocated vanilla + Forge/FML (mtn/minecraft_layer/** +
+//                                       mtn/forge_layer/**; 1847 + 812 classes)
+//   payload/launchwrapper-1.12-phantom.jar  relocated launchwrapper
+//                                       (mtn/minecraft_layer/net/minecraft/launchwrapper/**, 15 classes)
+//   payload/Start.class                 single canonical entry class (only survivor of the old
+//                                       payload/classes/, which was fully redundant with forge-phantom)
+//   payload/mods/*.jar                  example 1.7.10 mod jars (runtime mods dir; NOT merged in)
+//
+// IRREPLACEABLE VENDORED INPUTS: the original Forge 1.7.10 universal jar + launchwrapper jar and the
+// sandbox relocation tools (ForgeRemap, phantom-launch, relocate) were removed with the research
+// sandboxes (MTN-MIGRATE-001) and are absent from the read-only MTN-1.7.10-mcp stand, so the two
+// relocated phantom jars above CANNOT be regenerated. They stay as committed vendored payload and
+// are staged (copied) into build/intermediates by prepareLayerInputs — never read loose at assembly.
+// payload/classes/ was fully redundant with forge-phantom (verified: only Start.class was unique)
+// and was deleted (MTN-LAYER-PACK-001).
 //
 // Build:  ./gradlew assembleLayer
 plugins {
@@ -18,21 +29,39 @@ java {
     toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
 
-def forgeJar   = file('payload/forge-phantom-1.7.10.jar')
-def lwJar      = file('payload/launchwrapper-1.12-phantom.jar')
-def phDir      = file('payload/classes')
-def layerOut   = layout.buildDirectory.file('libs/mtn-layer-1.7.10.jar')
+def payloadDir  = file('payload')
+def stagingDir  = layout.buildDirectory.dir('intermediates/layer')
+def layerOut    = layout.buildDirectory.file('libs/mtn-layer-1.7.10.jar')
 
 tasks.named('jar') { enabled = false }   // the layer is assembled below, not compiled
 
+// Stage the vendored payload inputs into gitignored build/intermediates (the assembly step must not
+// read loose payload files directly; the staged copies under build/ are what get merged).
+def prepareLayerInputs = tasks.register('prepareLayerInputs', Sync) {
+    group = 'build'
+    description = 'Stage payload inputs into build/intermediates/layer (consumed by assembleLayer).'
+    from(payloadDir) {
+        include 'forge-phantom-1.7.10.jar'
+        include 'launchwrapper-1.12-phantom.jar'
+        include 'Start.class'
+    }
+    into(stagingDir)
+}
+
 def assembleLayer = tasks.register('assembleLayer') {
     group = 'build'
-    description = 'Merge forge-phantom + launchwrapper + payload/classes into mtn-layer-1.7.10.jar (first-wins).'
-    inputs.files(forgeJar, lwJar, fileTree(phDir))
+    description = 'Merge staged forge-phantom + launchwrapper + Start.class into mtn-layer-1.7.10.jar (first-wins).'
+    dependsOn prepareLayerInputs
+    def inDir = stagingDir
+    inputs.files(
+        providers.provider { new File(inDir.get().asFile, 'forge-phantom-1.7.10.jar') },
+        providers.provider { new File(inDir.get().asFile, 'launchwrapper-1.12-phantom.jar') },
+        providers.provider { new File(inDir.get().asFile, 'Start.class') })
     outputs.file(layerOut)
     doLast {
         def outFile = layerOut.get().asFile
         outFile.parentFile.mkdirs()
+        def dir = inDir.get().asFile
         def manifest = new java.util.jar.Manifest()
         manifest.mainAttributes.putValue('Manifest-Version', '1.0')
         manifest.mainAttributes.putValue('Implementation-Title', 'MTN-layer-1.7.10')
@@ -44,7 +73,8 @@ def assembleLayer = tasks.register('assembleLayer') {
             if (key == 'META-INF/MANIFEST.MF') return                               // written from our Manifest
             if (key.startsWith('META-INF/') && (key.endsWith('.SF') || key.endsWith('.DSA') || key.endsWith('.RSA'))) return
             // MTN-DIST-002: strip the bundled 1.21.1 shader assets (assets/minecraft/shaders/**)
-            // so the layer is clean 1.7.10.
+            // so the layer is clean 1.7.10 (verified: zero shader entries; the assets kept are
+            // the 1.7.10 payload's own textures/lang/font/texts + assets/{fml,forge}).
             if (key.startsWith('assets/minecraft/shaders/')) return
             if (!seen.add(key)) return
             jos.putNextEntry(new java.util.jar.JarEntry(key))
@@ -61,17 +91,12 @@ def assembleLayer = tasks.register('assembleLayer') {
                 }
             }
         }
-        def addDir = { String d ->
-            new File(d).eachFileRecurse(groovy.io.FileType.FILES) { f ->
-                if (f.isFile()) {
-                    def rel = f.path.substring(d.length() + 1).replace(File.separator, '/')
-                    new java.io.FileInputStream(f).withCloseable { addBytes(rel, it) }
-                }
-            }
+        def addFile = { String name, String path ->
+            new java.io.FileInputStream(path).withCloseable { addBytes(name, it) }
         }
-        addJar(forgeJar.absolutePath)
-        addJar(lwJar.absolutePath)
-        addDir(phDir.absolutePath)
+        addJar(new File(dir, 'forge-phantom-1.7.10.jar').absolutePath)
+        addJar(new File(dir, 'launchwrapper-1.12-phantom.jar').absolutePath)
+        addFile('Start.class', new File(dir, 'Start.class').absolutePath)
         jos.close()
         logger.lifecycle("assembled {} ({} entries)", outFile, seen.size())
     }
