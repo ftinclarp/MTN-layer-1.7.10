@@ -1,0 +1,80 @@
+// MTN-MIGRATE-001: MTN-layer-1.7.10 — the heavy, stable versioned payload: relocated MC 1.7.10 +
+// Forge/FML + launchwrapper, as ONE first-wins-merged jar (byte-equivalent to the runtime URL
+// order it replaces: forge-phantom -> launchwrapper-1.12-phantom -> payload/classes).
+//
+// Inputs live IN THIS REPO (no sandbox paths):
+//   payload/forge-phantom-1.7.10.jar
+//   payload/launchwrapper-1.12-phantom.jar
+//   payload/classes/**                (relocated 1.7.10 classes, 1806 files)
+//   payload/mods/*.jar                (example 1.7.10 mod jars)
+//
+// Build:  ./gradlew assembleLayer
+plugins {
+    id 'java'
+}
+
+// The old contract-first Kotlin build lives in attic/ (archived); this is the payload assembler.
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+def forgeJar   = file('payload/forge-phantom-1.7.10.jar')
+def lwJar      = file('payload/launchwrapper-1.12-phantom.jar')
+def phDir      = file('payload/classes')
+def layerOut   = layout.buildDirectory.file('libs/mtn-layer-1.7.10.jar')
+
+tasks.named('jar') { enabled = false }   // the layer is assembled below, not compiled
+
+def assembleLayer = tasks.register('assembleLayer') {
+    group = 'build'
+    description = 'Merge forge-phantom + launchwrapper + payload/classes into mtn-layer-1.7.10.jar (first-wins).'
+    inputs.files(forgeJar, lwJar, fileTree(phDir))
+    outputs.file(layerOut)
+    doLast {
+        def outFile = layerOut.get().asFile
+        outFile.parentFile.mkdirs()
+        def manifest = new java.util.jar.Manifest()
+        manifest.mainAttributes.putValue('Manifest-Version', '1.0')
+        manifest.mainAttributes.putValue('Implementation-Title', 'MTN-layer-1.7.10')
+        manifest.mainAttributes.putValue('Implementation-Version', '1.7.10')
+        def seen = new HashSet<String>()
+        def jos = new java.util.jar.JarOutputStream(new java.io.FileOutputStream(outFile), manifest)
+        def addBytes = { String name, java.io.InputStream inSt ->
+            String key = name.startsWith('/') ? name.substring(1) : name
+            if (key == 'META-INF/MANIFEST.MF') return                               // written from our Manifest
+            if (key.startsWith('META-INF/') && (key.endsWith('.SF') || key.endsWith('.DSA') || key.endsWith('.RSA'))) return
+            // MTN-DIST-002: strip the bundled 1.21.1 shader assets (assets/minecraft/shaders/**)
+            // so the layer is clean 1.7.10.
+            if (key.startsWith('assets/minecraft/shaders/')) return
+            if (!seen.add(key)) return
+            jos.putNextEntry(new java.util.jar.JarEntry(key))
+            inSt.transferTo(jos)
+            jos.closeEntry()
+        }
+        def addJar = { String j ->
+            new java.util.jar.JarFile(j).withCloseable { jf ->
+                def en = jf.entries()
+                while (en.hasMoreElements()) {
+                    def e = en.nextElement()
+                    if (e.isDirectory()) continue
+                    jf.getInputStream(e).withCloseable { addBytes(e.name, it) }
+                }
+            }
+        }
+        def addDir = { String d ->
+            new File(d).eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                if (f.isFile()) {
+                    def rel = f.path.substring(d.length() + 1).replace(File.separator, '/')
+                    new java.io.FileInputStream(f).withCloseable { addBytes(rel, it) }
+                }
+            }
+        }
+        addJar(forgeJar.absolutePath)
+        addJar(lwJar.absolutePath)
+        addDir(phDir.absolutePath)
+        jos.close()
+        logger.lifecycle("assembled {} ({} entries)", outFile, seen.size())
+    }
+}
+
+tasks.named('assemble') { dependsOn assembleLayer }
