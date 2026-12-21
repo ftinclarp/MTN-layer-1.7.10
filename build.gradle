@@ -56,7 +56,8 @@ def assembleLayer = tasks.register('assembleLayer') {
     inputs.files(
         providers.provider { new File(inDir.get().asFile, 'forge-phantom-1.7.10.jar') },
         providers.provider { new File(inDir.get().asFile, 'launchwrapper-1.12-phantom.jar') },
-        providers.provider { new File(inDir.get().asFile, 'Start.class') })
+        providers.provider { new File(inDir.get().asFile, 'Start.class') },
+        providers.provider { new File(rootDir, 'resources/fabric.mod.json') })
     outputs.file(layerOut)
     doLast {
         def outFile = layerOut.get().asFile
@@ -76,6 +77,15 @@ def assembleLayer = tasks.register('assembleLayer') {
             // so the layer is clean 1.7.10 (verified: zero shader entries; the assets kept are
             // the 1.7.10 payload's own textures/lang/font/texts + assets/{fml,forge}).
             if (key.startsWith('assets/minecraft/shaders/')) return
+            // MTN-FABRIC-001: hide the 1.7.10 payload from the Fabric 1.21.1 resource manager +
+            // game classpath. assets/** and the top-level 1.7.10 resource files are moved under
+            // mtn_payload/1.7.10/{assets,root}/ inside the jar; the phantom class loader serves
+            // them back via its getResource fallback (PhantomLaunchLoader). Only loadable 1.7.10
+            // class entries keep their original root paths: Start.class and the ibxm/** +
+            // paulscode/** packages (bound by name from the 1.7.10 runtime; no 1.21.1 collision).
+            if (key.startsWith('assets/')                   ) { key = 'mtn_payload/1.7.10/' + key }
+            else if (key.indexOf('/') < 0 && !key.equals('Start.class') && !key.equals('fabric.mod.json')
+                     && !key.startsWith('META-INF/')        ) { key = 'mtn_payload/1.7.10/root/' + key }
             if (!seen.add(key)) return
             jos.putNextEntry(new java.util.jar.JarEntry(key))
             inSt.transferTo(jos)
@@ -97,6 +107,9 @@ def assembleLayer = tasks.register('assembleLayer') {
         addJar(new File(dir, 'forge-phantom-1.7.10.jar').absolutePath)
         addJar(new File(dir, 'launchwrapper-1.12-phantom.jar').absolutePath)
         addFile('Start.class', new File(dir, 'Start.class').absolutePath)
+        // MTN-FABRIC-001: the layer is a valid Fabric 1.21.1 library mod (no entrypoints; the host
+        // resolves this jar by mod id mtn-layer and feeds it to the 1.7.10 bootstrap exactly as before).
+        addFile('fabric.mod.json', new File(rootDir, 'resources/fabric.mod.json').absolutePath)
         jos.close()
         logger.lifecycle("assembled {} ({} entries)", outFile, seen.size())
     }
