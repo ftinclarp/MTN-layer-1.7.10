@@ -19,10 +19,11 @@
 //                                       libjinput-linux64.so (never the 32-bit variants)
 //   mtn_payload/1.7.10/minecraft-1.7.10.jar   vanilla 1.7.10 jar (mcp/jars/versions/1.7.10)
 //   mtn_payload/1.7.10/mcp-conf/        fields.csv + methods.csv (mcp/conf)
+//   mtn_payload/1.7.10/assets/          FULL distributed 1.7.10 assets (mcp/jars/assets; ~109 MiB:
+//                                       textures+sounds+lang+indexes+realms; MTN-COMPAT-001). The
+//                                       1.7.10 resource manager serves them via the loader's
+//                                       getResource fallback, and auto-extract unpacks them too.
 // The read-only stand MTN-1.7.10-mcp is a BUILD-TIME input only (never a runtime dependency).
-// 1.7.10 assets are NOT bundled (the 109 MiB mcp/jars/assets are omitted): the relocated jar's own
-// small mtn_payload/1.7.10/assets set is served by the phantom loader, and a user may override
-// full textures/sounds with the optional -Dphantom.assets flag.
 //
 // IRREPLACEABLE VENDORED INPUTS: the original Forge 1.7.10 universal jar + launchwrapper jar and the
 // sandbox relocation tools (ForgeRemap, phantom-launch, relocate) were removed with the research
@@ -53,6 +54,7 @@ def mcpLibs = new File(mcpStand, 'mcp/jars/libraries')
 def mcpNative = new File(mcpStand, 'mcp/jars/versions/1.7.10/1.7.10-natives')
 def mcpJar17 = new File(mcpStand, 'mcp/jars/versions/1.7.10/1.7.10.jar')
 def mcpConfDir = new File(mcpStand, 'mcp/conf')
+def mcpAssets = new File(mcpStand, 'mcp/jars/assets')
 
 tasks.named('jar') { enabled = false }   // the layer is assembled below, not compiled
 
@@ -106,7 +108,18 @@ def prepareRuntimePayload = tasks.register('prepareRuntimePayload') {
             if (src.isFile()) java.nio.file.Files.copy(src.toPath(), new File(confDir, csv).toPath())
             else throw new GradleException("mcp-conf csv not found in stand: ${src}")
         }
-        logger.lifecycle("staged runtime payload: libs=${libs.list()?.length ?: 0} natives=${natives.list()?.length ?: 0} jar17=${jar17.isFile()} conf=${confDir.list()?.length ?: 0}")
+        // assets: full distributed 1.7.10 assets (MTN-COMPAT-001)
+        def assetsDir = new File(p, 'assets')
+        if (mcpAssets.isDirectory()) {
+            java.nio.file.Files.createDirectories(assetsDir.toPath())
+            fileTree(mcpAssets).each { f ->
+                def rel = mcpAssets.toPath().relativize(f.toPath()).toString()
+                def target = new File(assetsDir, rel)
+                target.parentFile.mkdirs()
+                if (!target.isFile()) java.nio.file.Files.copy(f.toPath(), target.toPath())
+            }
+        }
+        logger.lifecycle("staged runtime payload: libs=${libs.list()?.length ?: 0} natives=${natives.list()?.length ?: 0} jar17=${jar17.isFile()} conf=${confDir.list()?.length ?: 0} assets=${assetsDir.isDirectory() ? dirSizeBytes(assetsDir) / 1048576 : 0}MiB")
     }
 }
 
@@ -183,12 +196,30 @@ def assembleLayer = tasks.register('assembleLayer') {
         new File(payload, 'mcp-conf').eachFile { f ->
             addFile('mtn_payload/1.7.10/mcp-conf/' + f.name, f.absolutePath)
         }
+        // MTN-COMPAT-001: bundle the full distributed 1.7.10 assets under mtn_payload/1.7.10/assets/.
+        // Collisions with the relocated jar's own small assets set resolve first-wins (relocated jar
+        // is added first, so its entries win); the full textures/sounds/lang/indexes are new and added.
+        def assetsSrc = new File(payload, 'assets')
+        if (assetsSrc.isDirectory()) {
+            assetsSrc.eachFileRecurse { f ->
+                if (f.isFile()) {
+                    def rel = assetsSrc.toPath().relativize(f.toPath()).toString()
+                    addFile('mtn_payload/1.7.10/assets/' + rel, f.absolutePath)
+                }
+            }
+        }
         // MTN-FABRIC-001: the layer is a valid Fabric 1.21.1 library mod (no entrypoints; the host
         // resolves this jar by mod id mtn-layer and feeds it to the 1.7.10 bootstrap exactly as before).
         addFile('fabric.mod.json', new File(rootDir, 'resources/fabric.mod.json').absolutePath)
         jos.close()
         logger.lifecycle("assembled {} ({} entries)", outFile, seen.size())
     }
+}
+
+def dirSizeBytes(File dir) {
+    long t = 0
+    dir.eachFile { f -> t += f.isDirectory() ? dirSizeBytes(f) : f.length() }
+    t
 }
 
 tasks.named('assemble') { dependsOn assembleLayer }

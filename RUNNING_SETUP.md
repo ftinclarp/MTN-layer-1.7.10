@@ -20,6 +20,10 @@ repo: `./gradlew assembleLayer` produces `build/libs/mtn-layer-1.7.10.jar`.
   (the build task asserts this).
 * `mtn_payload/1.7.10/minecraft-1.7.10.jar` — the vanilla 1.7.10 jar.
 * `mtn_payload/1.7.10/mcp-conf/{fields,methods}.csv` — mcp name maps.
+* `mtn_payload/1.7.10/assets/**` — the FULL distributed 1.7.10 assets from the stand
+  (`mcp/jars/assets`; ~107 MiB staged: 957 textures, 532 sounds, lang + indexes + realms;
+  MTN-COMPAT-001). The relocated jar's own small assets collide with this set under the same
+  `mtn_payload/1.7.10/assets/` keys and win (first-wins); the full textures/sounds are added.
 * `fabric.mod.json` at the jar root (valid Fabric 1.21.1 library mod; no
   entrypoints; the payload is never under class packages).
 
@@ -32,18 +36,17 @@ repo: `./gradlew assembleLayer` produces `build/libs/mtn-layer-1.7.10.jar`.
     ../MTN-1.7.10-mcp/mcp/jars/versions/1.7.10/1.7.10-natives -> natives/ (64-bit only)
     ../MTN-1.7.10-mcp/mcp/jars/versions/1.7.10/1.7.10.jar    -> minecraft-1.7.10.jar
     ../MTN-1.7.10-mcp/mcp/conf/{fields,methods}.csv     -> mcp-conf/
+    ../MTN-1.7.10-mcp/mcp/jars/assets                    -> assets/ (full 1.7.10 assets)
 
 The stand must exist at that sibling path when assembling. The host extracts
 `mtn_payload/1.7.10/**` from the jar on first run into
 `<Fabric configDir>/mtn/1.7.10` (idempotent) and uses it for libs / natives /
-vanilla jar / mcp csvs with no flags.
-
-1.7.10 assets are deliberately NOT bundled (109 MiB): the relocated jar's own
-small `mtn_payload/1.7.10/assets` set is served, and full textures/sounds are an
-optional `-Dphantom.assets` override only.
+vanilla jar / mcp csvs / assets with no flags. The 1.7.10 resource manager serves
+the textures/sounds through the loader's getResource fallback, so the 1.7.10 client
+window renders the title panorama and in-world block textures from the jar.
 
 ## Build
 
-    ./gradlew assembleLayer          # -> build/libs/mtn-layer-1.7.10.jar (~37 MiB)
+    ./gradlew assembleLayer          # -> build/libs/mtn-layer-1.7.10.jar (~128 MiB)
 
 No runtime flags, no Java toolchain beyond JDK 21, no modification of the stand.
