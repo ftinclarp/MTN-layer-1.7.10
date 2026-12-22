@@ -17,7 +17,11 @@ repo: `./gradlew assembleLayer` produces `build/libs/mtn-layer-1.7.10.jar`.
   flattened (verified unique basenames).
 * `mtn_payload/1.7.10/natives/` — 64-bit ONLY natives: `liblwjgl64.so`,
   `libopenal64.so`, `libjinput-linux64.so`. The 32-bit variants are never staged
-  (the build task asserts this).
+  (the build task asserts this). At extraction the host adds the unsuffixed
+  aliases LWJGL 2.9.1 asks the OS loader for — `liblwjgl.so -> liblwjgl64.so`,
+  `libopenal.so -> libopenal64.so`, `libjinput-linux.so -> libjinput-linux64.so`
+  — as symlinks (copy fallback); idempotent and re-applied on every extraction
+  (MTN-PAYLOAD-NATIVES-ALIAS).
 * `mtn_payload/1.7.10/minecraft-1.7.10.jar` — the vanilla 1.7.10 jar.
 * `mtn_payload/1.7.10/mcp-conf/{fields,methods}.csv` — mcp name maps.
 * `mtn_payload/1.7.10/assets/**` — the FULL distributed 1.7.10 assets from the stand
