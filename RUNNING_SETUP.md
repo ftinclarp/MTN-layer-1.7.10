@@ -54,3 +54,23 @@ window renders the title panorama and in-world block textures from the jar.
     ./gradlew assembleLayer          # -> build/libs/mtn-layer-1.7.10.jar (~128 MiB)
 
 No runtime flags, no Java toolchain beyond JDK 21, no modification of the stand.
+
+### JDK support (MTN-COMPAT-002-B)
+
+The Fabric host boots the 1.7.10 side headless by default (`-Dphantom.showWindow` defaults to
+`false`; MTN-COMPAT-002-C), so no LWJGL2 / JAWt / window is ever created and any JDK 21 works. The
+only paths that load LWJGL2 are the explicit real 1.7.10 window and the world-driven runs. There,
+the bundled Microsoft JDK fails in LWJGL2 `Sys.<clinit>` with `libjawt.so: version
+'SUNWprivate_1.1' not found`; use a system OpenJDK 21 (e.g. `/usr/lib/jvm/java-21-openjdk`). The
+host detects that failure and logs an actionable "switch instance Java to a system OpenJDK 21"
+message instead of the silent "capture not ready within 60s".
+
+### Auto-bridge (MTN-COMPAT-002-A)
+
+The 1.7.10 payload is a pure runtime guest: the host scans `Block.blockRegistry` /
+`Item.itemRegistry` after FML LoadComplete, filters the vanilla `minecraft:`/`mcp:` entries, and
+registers one 1.21.1 proxy per non-vanilla entry name-spaced by the entry's 1.7.10 modid
+(`ironchest:blockironchest`, `ironchest:irongoldupgrade`, `mtnexample:myblock`, ...). Metadata
+sub-variants are NOT expanded (one proxy per registry entry) and textures/models are placeholder
+defaults. Nothing in the layer jar's packaging affects this; it is documented here because the
+payload's registry shape decides what proxies appear.
