@@ -11,6 +11,19 @@
 //                                       payload/classes/, which was fully redundant with forge-phantom)
 //   payload/mods/*.jar                  example 1.7.10 mod jars (runtime mods dir; NOT merged in)
 //
+// Zero-flag runtime payload (MTN-PAYLOAD-001): the standalone 1.7.10 runtime NOT inside the
+// relocated classes is staged INTO the jar under mtn_payload/1.7.10/ so the host can extract it at
+// runtime with NO -Dphantom.* flags and NO external stand:
+//   mtn_payload/1.7.10/libs/            all 1.7.10 runtime libraries, flattened (mcp/jars/libraries)
+//   mtn_payload/1.7.10/natives/         64-bit ONLY: liblwjgl64.so, libopenal64.so,
+//                                       libjinput-linux64.so (never the 32-bit variants)
+//   mtn_payload/1.7.10/minecraft-1.7.10.jar   vanilla 1.7.10 jar (mcp/jars/versions/1.7.10)
+//   mtn_payload/1.7.10/mcp-conf/        fields.csv + methods.csv (mcp/conf)
+// The read-only stand MTN-1.7.10-mcp is a BUILD-TIME input only (never a runtime dependency).
+// 1.7.10 assets are NOT bundled (the 109 MiB mcp/jars/assets are omitted): the relocated jar's own
+// small mtn_payload/1.7.10/assets set is served by the phantom loader, and a user may override
+// full textures/sounds with the optional -Dphantom.assets flag.
+//
 // IRREPLACEABLE VENDORED INPUTS: the original Forge 1.7.10 universal jar + launchwrapper jar and the
 // sandbox relocation tools (ForgeRemap, phantom-launch, relocate) were removed with the research
 // sandboxes (MTN-MIGRATE-001) and are absent from the read-only MTN-1.7.10-mcp stand, so the two
@@ -31,7 +44,15 @@ java {
 
 def vendoredDir = file('vendored')
 def stagingDir  = layout.buildDirectory.dir('intermediates/layer')
+def payloadDir  = layout.buildDirectory.dir('intermediates/payload')
 def layerOut    = layout.buildDirectory.file('libs/mtn-layer-1.7.10.jar')
+
+// The read-only MTN-1.7.10-mcp stand is the build-time source for the zero-flag runtime payload.
+def mcpStand = new File(rootDir.parentFile, 'MTN-1.7.10-mcp')
+def mcpLibs = new File(mcpStand, 'mcp/jars/libraries')
+def mcpNative = new File(mcpStand, 'mcp/jars/versions/1.7.10/1.7.10-natives')
+def mcpJar17 = new File(mcpStand, 'mcp/jars/versions/1.7.10/1.7.10.jar')
+def mcpConfDir = new File(mcpStand, 'mcp/conf')
 
 tasks.named('jar') { enabled = false }   // the layer is assembled below, not compiled
 
@@ -48,11 +69,53 @@ def prepareLayerInputs = tasks.register('prepareLayerInputs', Sync) {
     into(stagingDir)
 }
 
+// MTN-PAYLOAD-001: stage the standalone 1.7.10 runtime payload from the read-only stand into
+// build/intermediates/payload (flattened names; 64-bit natives only). Consumed by assembleLayer.
+def prepareRuntimePayload = tasks.register('prepareRuntimePayload') {
+    group = 'build'
+    description = 'Stage libs/natives(64-bit)/1.7.10.jar/mcp-conf from the stand into build/intermediates/payload.'
+    outputs.dir(payloadDir)
+    doLast {
+        def p = payloadDir.get().asFile
+        p.deleteDir()
+        // libs: flattened (unique basenames; verified no collisions)
+        def libs = new File(p, 'libs'); libs.mkdirs()
+        def libFiles = []
+        fileTree(mcpLibs) { include '**/*.jar' }.each { libFiles << it }
+        for (def f : libFiles) {
+            def target = new File(libs, f.name)
+            if (!target.isFile()) { java.nio.file.Files.copy(f.toPath(), target.toPath()) }
+        }
+        // natives: 64-bit only
+        def natives = new File(p, 'natives'); natives.mkdirs()
+        for (String n : ['liblwjgl64.so', 'libopenal64.so', 'libjinput-linux64.so']) {
+            def src = new File(mcpNative, n)
+            if (src.isFile()) java.nio.file.Files.copy(src.toPath(), new File(natives, n).toPath())
+            else throw new GradleException("64-bit native not found in stand: ${src}")
+        }
+        // 32-bit natives must never be staged
+        for (String n : ['liblwjgl.so', 'libopenal.so', 'libjinput-linux.so']) {
+            if (new File(natives, n).isFile()) throw new GradleException("32-bit native staged by mistake: ${n}")
+        }
+        // vanilla jar + mcp-conf
+        def jar17 = new File(p, 'minecraft-1.7.10.jar')
+        if (!jar17.isFile()) java.nio.file.Files.copy(mcpJar17.toPath(), jar17.toPath())
+        def confDir = new File(p, 'mcp-conf'); confDir.mkdirs()
+        for (String csv : ['fields.csv', 'methods.csv']) {
+            def src = new File(mcpConfDir, csv)
+            if (src.isFile()) java.nio.file.Files.copy(src.toPath(), new File(confDir, csv).toPath())
+            else throw new GradleException("mcp-conf csv not found in stand: ${src}")
+        }
+        logger.lifecycle("staged runtime payload: libs=${libs.list()?.length ?: 0} natives=${natives.list()?.length ?: 0} jar17=${jar17.isFile()} conf=${confDir.list()?.length ?: 0}")
+    }
+}
+
 def assembleLayer = tasks.register('assembleLayer') {
     group = 'build'
     description = 'Merge staged forge-phantom + launchwrapper + Start.class into mtn-layer-1.7.10.jar (first-wins).'
-    dependsOn prepareLayerInputs
+    dependsOn prepareLayerInputs, prepareRuntimePayload
     def inDir = stagingDir
+    def pDir = payloadDir
     inputs.files(
         providers.provider { new File(inDir.get().asFile, 'forge-phantom-1.7.10.jar') },
         providers.provider { new File(inDir.get().asFile, 'launchwrapper-1.12-phantom.jar') },
@@ -63,6 +126,7 @@ def assembleLayer = tasks.register('assembleLayer') {
         def outFile = layerOut.get().asFile
         outFile.parentFile.mkdirs()
         def dir = inDir.get().asFile
+        def payload = pDir.get().asFile
         def manifest = new java.util.jar.Manifest()
         manifest.mainAttributes.putValue('Manifest-Version', '1.0')
         manifest.mainAttributes.putValue('Implementation-Title', 'MTN-layer-1.7.10')
@@ -107,6 +171,18 @@ def assembleLayer = tasks.register('assembleLayer') {
         addJar(new File(dir, 'forge-phantom-1.7.10.jar').absolutePath)
         addJar(new File(dir, 'launchwrapper-1.12-phantom.jar').absolutePath)
         addFile('Start.class', new File(dir, 'Start.class').absolutePath)
+        // MTN-PAYLOAD-001: bundle the standalone 1.7.10 runtime payload under mtn_payload/1.7.10/
+        // (libs flattened, natives 64-bit only, vanilla jar, fields/methods csv).
+        new File(payload, 'libs').eachFileMatch(~/.*\.jar/) { f ->
+            addFile('mtn_payload/1.7.10/libs/' + f.name, f.absolutePath)
+        }
+        new File(payload, 'natives').eachFile { f ->
+            addFile('mtn_payload/1.7.10/natives/' + f.name, f.absolutePath)
+        }
+        addFile('mtn_payload/1.7.10/minecraft-1.7.10.jar', new File(payload, 'minecraft-1.7.10.jar').absolutePath)
+        new File(payload, 'mcp-conf').eachFile { f ->
+            addFile('mtn_payload/1.7.10/mcp-conf/' + f.name, f.absolutePath)
+        }
         // MTN-FABRIC-001: the layer is a valid Fabric 1.21.1 library mod (no entrypoints; the host
         // resolves this jar by mod id mtn-layer and feeds it to the 1.7.10 bootstrap exactly as before).
         addFile('fabric.mod.json', new File(rootDir, 'resources/fabric.mod.json').absolutePath)
