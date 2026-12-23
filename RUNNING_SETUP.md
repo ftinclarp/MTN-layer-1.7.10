@@ -74,3 +74,35 @@ registers one 1.21.1 proxy per non-vanilla entry name-spaced by the entry's 1.7.
 sub-variants are NOT expanded (one proxy per registry entry) and textures/models are placeholder
 defaults. Nothing in the layer jar's packaging affects this; it is documented here because the
 payload's registry shape decides what proxies appear.
+
+### Proxy-bridge test matrix (MTN-TESTGAP-001)
+
+The bridge is covered by a two-mode matrix that turns the old "can't create intrusive holders"
+regression into hard smoke failures instead of swallowed WARNs:
+
+* **A — runtimeOnly selftest** (fabric-api present, `-Dphantom.selftest=true
+  -Dphantom.runtimeOnly=true`): headless FML lifecycle + capture + registration, 28 checks.
+* **B — default-client smoke** (`-Dphantom.smoke=true`, no runtimeOnly): the normal auto-launch
+  boot. Asserts zero swallowed proxy failures, `registered == captured` (13 == 13), every captured
+  id present in the 1.21.1 registries (blocks + their BlockItems, items), and — mode-aware — either
+  registration-before-freeze (fabric-api present, the standard) or the loud defrost fallback
+  (fabric-api absent, degradation).
+
+fabric-api IS the standard runtime dependency and is REQUIRED for full function (creative tabs via
+`ItemGroupEvents`, tags/recipes interop, registry-sync freezing past mod init). Without fabric-api
+the client still boots and the bridge still registers (degraded): frozen registries are defrosted
+locally around the bridge registrations (loud warning, no creative-tab population, registry
+consistency verified after refreeze).
+
+Launcher-parity smoke (real KnotClient, dist mods, no Loom dev, no `-Dphantom.*` flags):
+
+    FABRIC_API=1 scripts/launcher-parity-smoke.sh   # primary cell: 13/13 registered, 0 failures
+    FABRIC_API=0 scripts/launcher-parity-smoke.sh   # degradation cell: no crash, loud fallback warning
+
+Regression proof (the default-client smoke catches the bug it was added for):
+
+    ./gradlew runClient -PnoFabricApi -Dphantom.smoke=true                          # GREEN (fix)
+    ./gradlew runClient -PnoFabricApi -Dphantom.smoke=true -Dphantom.noDefrostFallback=true  # RED (old behavior)
+
+The RED run replays the exact pre-fix state (captured 13 / registered 0 / 13 swallowed failures) and
+the smoke fails hard; re-running without `-Dphantom.noDefrostFallback` returns it to GREEN.
